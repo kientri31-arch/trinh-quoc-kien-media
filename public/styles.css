@@ -1705,14 +1705,11 @@ html[data-theme="dark"] .ev-album-detail {
   box-shadow: var(--shadow);
   cursor: zoom-in;
   min-height: 180px;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 240px;
 }
 
 .ev-masonry-item.is-loaded {
   min-height: 0;
   background: var(--surface);
-  contain-intrinsic-size: auto;
 }
 
 .ev-masonry-item img {
@@ -1743,6 +1740,20 @@ html[data-theme="dark"] .ev-album-detail {
 
 .ev-masonry-item:hover .ev-masonry-idx {
   opacity: 1;
+}
+
+.ev-masonry-more-wrap {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.ev-masonry-more-status {
+  font-size: 0.84rem;
+  color: var(--text-soft);
 }
 
 /* ================= CHÂN TRANG TỐI HÀI HOÀ ================= */

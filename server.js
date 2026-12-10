@@ -119,6 +119,10 @@ function writeDb(data) {
 }
 
 function sendJson(res, status, payload, req = null) {
+  if (res.headersSent || res.writableEnded) {
+    try { res.end(); } catch {}
+    return;
+  }
   const raw = Buffer.from(JSON.stringify(payload), 'utf-8');
   const acceptEnc = req ? String(req.headers['accept-encoding'] || '') : '';
   if (raw.length > 1024 && /\bgzip\b/i.test(acceptEnc)) {
@@ -139,6 +143,26 @@ function sendJson(res, status, payload, req = null) {
     'Cache-Control': 'no-store'
   });
   res.end(raw);
+}
+
+function pipeFileSafely(filePath, opts, res, transform = null) {
+  const stream = opts ? fs.createReadStream(filePath, opts) : fs.createReadStream(filePath);
+  const cleanupErr = () => {
+    if (!res.headersSent) {
+      try { res.writeHead(500); } catch {}
+    }
+    try { res.end(); } catch {}
+  };
+  stream.on('error', cleanupErr);
+  res.on('close', () => {
+    try { stream.destroy(); } catch {}
+  });
+  if (transform) {
+    transform.on('error', cleanupErr);
+    stream.pipe(transform).pipe(res);
+  } else {
+    stream.pipe(res);
+  }
 }
 
 function parseBody(req, limitBytes = 150 * 1024 * 1024) {
@@ -194,28 +218,30 @@ function isBuiltinSampleId(id) {
 }
 
 const server = http.createServer(async (req, res) => {
-  const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost:' + PORT}`);
-  const pathname = urlObj.pathname;
-
-  if (pathname === '/healthz' && (req.method === 'GET' || req.method === 'HEAD')) {
-    const payload = JSON.stringify({
-      ok: true,
-      status: 'healthy',
-      uptimeSec: Math.round((Date.now() - SERVER_STARTED_AT) / 1000)
-    });
-    res.writeHead(200, {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Content-Length': Buffer.byteLength(payload),
-      'Cache-Control': 'no-store'
-    });
-    return res.end(req.method === 'HEAD' ? undefined : payload);
-  }
-
+  let pathname = req.url || '/';
   res.on('finish', () => {
-    console.log(`[HTTP] ${req.method} ${pathname} -> ${res.statusCode}`);
+    if (pathname !== '/healthz') {
+      console.log(`[HTTP] ${req.method} ${pathname} -> ${res.statusCode}`);
+    }
   });
 
   try {
+    const urlObj = new URL(req.url || '/', 'http://localhost');
+    pathname = urlObj.pathname;
+
+    if (pathname === '/healthz' && (req.method === 'GET' || req.method === 'HEAD')) {
+      const payload = JSON.stringify({
+        ok: true,
+        status: 'healthy',
+        uptimeSec: Math.round((Date.now() - SERVER_STARTED_AT) / 1000)
+      });
+      res.writeHead(200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Content-Length': Buffer.byteLength(payload),
+        'Cache-Control': 'no-store'
+      });
+      return res.end(req.method === 'HEAD' ? undefined : payload);
+    }
     // Public / Owner-aware API: get portfolio data (projects + studio)
     if (pathname === '/api/portfolio' && req.method === 'GET') {
       const db = readDb();
@@ -333,7 +359,7 @@ const BUNDLE_FILES = {
           'Content-Disposition': `attachment; filename="${entry.filename}"`,
           'Cache-Control': 'no-store'
         });
-        fs.createReadStream(zipPath).pipe(res);
+        pipeFileSafely(zipPath, null, res);
         return;
       }
 
@@ -354,7 +380,7 @@ const BUNDLE_FILES = {
           'Content-Disposition': `attachment; filename="${entry.filename}"`,
           'Cache-Control': 'no-store'
         });
-        fs.createReadStream(prebuiltPath).pipe(res);
+        pipeFileSafely(prebuiltPath, null, res);
         return;
       }
 
@@ -485,7 +511,7 @@ const BUNDLE_FILES = {
         'X-Total-Size': String(st.size),
         'Cache-Control': 'no-store'
       });
-      fs.createReadStream(filePath, { start: offset, end }).pipe(res);
+      pipeFileSafely(filePath, { start: offset, end }, res);
       return;
     }
 
@@ -1125,7 +1151,7 @@ const BUNDLE_FILES = {
           'Cache-Control': cacheControl
         });
         if (req.method === 'HEAD') return res.end();
-        fs.createReadStream(resolvedFile, { start, end }).pipe(res);
+        pipeFileSafely(resolvedFile, { start, end }, res);
         return;
       }
 
@@ -1139,7 +1165,7 @@ const BUNDLE_FILES = {
           'Cache-Control': cacheControl
         });
         if (req.method === 'HEAD') return res.end();
-        fs.createReadStream(resolvedFile).pipe(zlib.createGzip({ level: 6 })).pipe(res);
+        pipeFileSafely(resolvedFile, null, res, zlib.createGzip({ level: 6 }));
         return;
       }
 
@@ -1151,7 +1177,7 @@ const BUNDLE_FILES = {
         'Cache-Control': cacheControl
       });
       if (req.method === 'HEAD') return res.end();
-      fs.createReadStream(resolvedFile).pipe(res);
+      pipeFileSafely(resolvedFile, null, res);
       return;
     }
 
@@ -1178,7 +1204,7 @@ const BUNDLE_FILES = {
       'Cache-Control': 'no-cache'
     });
     if (req.method === 'HEAD') return res.end();
-    fs.createReadStream(indexPath).pipe(res);
+    pipeFileSafely(indexPath, null, res);
   } catch (err) {
     sendJson(res, 500, { error: err.message || 'Lỗi máy chủ nội bộ.' });
   }
@@ -1195,3 +1221,9 @@ const shutdownGracefully = (sig) => {
 };
 process.on('SIGTERM', () => shutdownGracefully('SIGTERM'));
 process.on('SIGINT', () => shutdownGracefully('SIGINT'));
+process.on('uncaughtException', (err) => {
+  console.error('[UncaughtException]', err && err.message ? err.message : err);
+});
+process.on('unhandledRejection', (reason) => {
+  console.error('[UnhandledRejection]', reason);
+});

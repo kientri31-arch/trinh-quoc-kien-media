@@ -67,6 +67,9 @@ const state = {
   activeAlbumPhotos: [],
   masonryCols: 0,
   masonryPreferredCols: Number(localStorage.getItem(MASONRY_COLS_KEY)) || 3,
+  masonryRenderedCount: 0,
+  masonryLastAlbumId: null,
+  masonryObserver: null,
   isDraftPreview: false,
   plbIndex: 0,
   plbZoomed: false,
@@ -1071,11 +1074,50 @@ async function appendFilesToActiveAlbum(fileList) {
   }
 }
 
+function attachMasonryImgLifecycle(img, idx) {
+  const markDone = () => img.closest('.ev-masonry-item')?.classList.add('is-loaded');
+  if (img.complete && img.naturalWidth > 0) {
+    markDone();
+    return;
+  }
+  img.addEventListener('load', markDone, { once: true });
+  img.addEventListener('error', () => {
+    if (img.dataset.retried === '1') {
+      markDone();
+      return;
+    }
+    img.dataset.retried = '1';
+    const origSrc = img.getAttribute('src') || '';
+    if (!origSrc || origSrc.startsWith('data:') || origSrc.startsWith('blob:')) {
+      markDone();
+      return;
+    }
+    setTimeout(() => {
+      if (!img.isConnected) return;
+      img.addEventListener('load', markDone, { once: true });
+      img.addEventListener('error', markDone, { once: true });
+      const sep = origSrc.includes('?') ? '&' : '?';
+      img.src = `${origSrc}${sep}r=1`;
+    }, 350 + (idx % 12) * 85);
+  }, { once: true });
+}
+
+function ensureActiveMasonryUpTo(targetCount) {
+  if (typeof window.__ensureMasonryUpTo === 'function') {
+    window.__ensureMasonryUpTo(targetCount);
+  }
+}
+
 function renderFullAlbumMasonry() {
   const photos = state.activeAlbumPhotos || [];
   const project = state.activeAlbum || { title: 'Album' };
   const masonry = document.getElementById('ad-masonry');
   if (!masonry) return;
+
+  if (state.masonryObserver) {
+    try { state.masonryObserver.disconnect(); } catch {}
+    state.masonryObserver = null;
+  }
 
   const colCount = getMasonryColumnCount();
   state.masonryCols = colCount;
@@ -1093,62 +1135,95 @@ function renderFullAlbumMasonry() {
   if (jumpWrap) jumpWrap.classList.toggle('hidden', photos.length < 16);
   if (jumpInp) jumpInp.max = String(Math.max(1, photos.length));
 
-  const cols = Array.from({ length: colCount }, () => []);
+  const sameAlbumRefresh = Boolean(project?.id && state.masonryLastAlbumId === project.id && state.masonryRenderedCount > 0);
+  const initialTarget = sameAlbumRefresh ? Math.max(48, state.masonryRenderedCount) : 48;
+  state.masonryLastAlbumId = project?.id || null;
+  state.masonryRenderedCount = 0;
+
+  masonry.innerHTML = Array.from({ length: colCount }, () => '<div class="ev-masonry-col"></div>').join('');
+  const colEls = Array.from(masonry.querySelectorAll('.ev-masonry-col'));
+
+  let moreWrap = document.getElementById('ad-masonry-more-wrap');
+  if (!moreWrap) {
+    moreWrap = document.createElement('div');
+    moreWrap.id = 'ad-masonry-more-wrap';
+    moreWrap.className = 'ev-masonry-more-wrap hidden';
+    masonry.insertAdjacentElement('afterend', moreWrap);
+  }
+
   const canLiveCurate = Boolean(state.isOwner && state.ownerQuickEdit && !state.isDraftPreview && project?.id);
 
-  photos.forEach((imgUrl, idx) => {
-    const eager = idx < colCount * 3;
-    const isCover = Boolean(project.thumbnail && imgUrl === project.thumbnail);
-    const ownerTools = canLiveCurate
-      ? `
-        <div class="ev-masonry-owner-tools">
-          <button type="button" class="ev-masonry-tool-btn ${isCover ? 'is-cover-active' : ''}" data-ms-cover="${idx}">
-            &#9733; ${isCover ? 'Ảnh bìa chính' : 'Đặt làm bìa'}
-          </button>
-          ${photos.length > 1 ? `<button type="button" class="ev-masonry-tool-btn is-del" data-ms-del="${idx}">&times; Xoá</button>` : ''}
-        </div>
-      `
-      : '';
-    cols[idx % colCount].push(`
-      <div class="ev-masonry-item ${isCover && canLiveCurate ? 'is-album-cover' : ''}" data-photo-idx="${idx}" tabindex="0" role="button" aria-label="Phóng to ảnh ${idx + 1} / ${photos.length}">
-        ${ownerTools}
-        <img src="${escapeAttr(imgUrl)}" alt="${escapeAttr(project.title)} — Ảnh ${idx + 1}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" />
-        <span class="ev-masonry-idx">#${idx + 1}</span>
-      </div>
-    `);
-  });
-
-  masonry.innerHTML = cols
-    .map((items) => `<div class="ev-masonry-col">${items.join('')}</div>`)
-    .join('');
-
-  masonry.querySelectorAll('.ev-masonry-item img').forEach((img, idx) => {
-    const markDone = () => img.closest('.ev-masonry-item')?.classList.add('is-loaded');
-    if (img.complete && img.naturalWidth > 0) {
-      markDone();
-      return;
+  const appendMasonryPhotosUpTo = (targetCount) => {
+    const startIdx = state.masonryRenderedCount;
+    const endIdx = Math.min(photos.length, Math.max(startIdx, Number(targetCount) || 0));
+    if (endIdx > startIdx) {
+      for (let idx = startIdx; idx < endIdx; idx++) {
+        const imgUrl = photos[idx];
+        const eager = idx < colCount * 3;
+        const isCover = Boolean(project.thumbnail && imgUrl === project.thumbnail);
+        const ownerTools = canLiveCurate
+          ? `
+            <div class="ev-masonry-owner-tools">
+              <button type="button" class="ev-masonry-tool-btn ${isCover ? 'is-cover-active' : ''}" data-ms-cover="${idx}">
+                &#9733; ${isCover ? 'Ảnh bìa chính' : 'Đặt làm bìa'}
+              </button>
+              ${photos.length > 1 ? `<button type="button" class="ev-masonry-tool-btn is-del" data-ms-del="${idx}">&times; Xoá</button>` : ''}
+            </div>
+          `
+          : '';
+        const itemHtml = `
+          <div class="ev-masonry-item ${isCover && canLiveCurate ? 'is-album-cover' : ''}" data-photo-idx="${idx}" tabindex="0" role="button" aria-label="Phóng to ảnh ${idx + 1} / ${photos.length}">
+            ${ownerTools}
+            <img src="${escapeAttr(imgUrl)}" alt="${escapeAttr(project.title)} — Ảnh ${idx + 1}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" />
+            <span class="ev-masonry-idx">#${idx + 1}</span>
+          </div>
+        `;
+        const colEl = colEls[idx % colCount];
+        if (colEl) {
+          colEl.insertAdjacentHTML('beforeend', itemHtml);
+          const addedImg = colEl.lastElementChild?.querySelector('img');
+          if (addedImg) attachMasonryImgLifecycle(addedImg, idx);
+        }
+      }
+      state.masonryRenderedCount = endIdx;
     }
-    img.addEventListener('load', markDone, { once: true });
-    img.addEventListener('error', () => {
-      if (img.dataset.retried === '1') {
-        markDone();
-        return;
+
+    if (state.masonryRenderedCount >= photos.length) {
+      moreWrap.classList.add('hidden');
+      moreWrap.innerHTML = '';
+      if (state.masonryObserver) {
+        try { state.masonryObserver.disconnect(); } catch {}
+        state.masonryObserver = null;
       }
-      img.dataset.retried = '1';
-      const origSrc = img.getAttribute('src') || '';
-      if (!origSrc || origSrc.startsWith('data:') || origSrc.startsWith('blob:')) {
-        markDone();
-        return;
+    } else {
+      moreWrap.classList.remove('hidden');
+      moreWrap.innerHTML = `
+        <span class="ev-masonry-more-status">Đang hiển thị ${state.masonryRenderedCount} / ${photos.length} ảnh — cuộn xuống để tự động mở tiếp</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+          <button type="button" class="ev-outline-pill" id="ad-masonry-more-btn">Hiển thị thêm ảnh ngay (+60)</button>
+          <button type="button" class="mini-btn" id="ad-masonry-all-btn">Mở hết ${photos.length} ảnh</button>
+        </div>
+      `;
+      document.getElementById('ad-masonry-more-btn')?.addEventListener('click', () => {
+        appendMasonryPhotosUpTo(state.masonryRenderedCount + 60);
+      });
+      document.getElementById('ad-masonry-all-btn')?.addEventListener('click', () => {
+        appendMasonryPhotosUpTo(photos.length);
+      });
+    }
+  };
+
+  window.__ensureMasonryUpTo = appendMasonryPhotosUpTo;
+  appendMasonryPhotosUpTo(initialTarget);
+
+  if (state.masonryRenderedCount < photos.length && typeof IntersectionObserver === 'function') {
+    state.masonryObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        appendMasonryPhotosUpTo(state.masonryRenderedCount + 48);
       }
-      setTimeout(() => {
-        if (!img.isConnected) return;
-        img.addEventListener('load', markDone, { once: true });
-        img.addEventListener('error', markDone, { once: true });
-        const sep = origSrc.includes('?') ? '&' : '?';
-        img.src = `${origSrc}${sep}r=1`;
-      }, 350 + (idx % 12) * 85);
-    }, { once: true });
-  });
+    }, { rootMargin: '900px 0px' });
+    state.masonryObserver.observe(moreWrap);
+  }
 }
 
 function presentAlbumDetailProject(project, isDraft = false, skipPushState = false) {
@@ -1247,6 +1322,12 @@ function openDraftAlbumPreview() {
 
 function closeAlbumDetailView(scrollToTarget = '#album-tieu-bieu', skipPushState = false) {
   const returnToAdmin = state.isDraftPreview && scrollToTarget === '#album-tieu-bieu';
+  if (state.masonryObserver) {
+    try { state.masonryObserver.disconnect(); } catch {}
+    state.masonryObserver = null;
+  }
+  state.masonryRenderedCount = 0;
+  state.masonryLastAlbumId = null;
   state.activeAlbum = null;
   state.isDraftPreview = false;
   const backBtn = document.getElementById('album-back-btn');
@@ -2837,6 +2918,9 @@ function bindEvents() {
     if (!inp || !total) return;
     const num = Math.max(1, Math.min(total, Number(inp.value) || 1));
     inp.value = String(num);
+    if (typeof ensureActiveMasonryUpTo === 'function') {
+      ensureActiveMasonryUpTo(num);
+    }
     const tile = document.querySelector(`.ev-masonry-item[data-photo-idx="${num - 1}"]`);
     if (tile) tile.scrollIntoView({ behavior: 'smooth', block: 'center' });
     openPhotoLightbox(num - 1);
@@ -3924,4 +4008,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   } catch (err) {
     console.error(err);
   }
+  setInterval(() => {
+    if (document.visibilityState === 'visible') {
+      fetch('/healthz', { cache: 'no-store' }).catch(() => {});
+    }
+  }, 10 * 60 * 1000);
 });
