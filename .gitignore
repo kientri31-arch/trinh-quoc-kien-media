@@ -1,0 +1,16 @@
+# Phụ thuộc & tệp hệ thống
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+
+# Biến môi trường bảo mật
+.env
+.env.*
+!.env.example
+
+# Tệp tạm ghi nguyên tử & gói nén
+data/*.tmp-*
+*.zip
+
+# Lưu ý: giữ lại data/db.json và public/uploads/ để kho Git mang sẵn 16 dự án & 277 ảnh gốc khi triển khai lần đầu.

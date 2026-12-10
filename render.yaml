@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: trinh-quoc-kien-media
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: ADMIN_PASSCODE
+        sync: false
+
+# ---------------------------------------------------------------------------
+# LƯU Ý KHI MUỐN ĐĂNG THÊM ẢNH MỚI TRỰC TIẾP VÀ LƯU VĨNH VIỄN TRÊN RENDER:
+# Gói "plan: free" của Render sẽ khôi phục đĩa tạm theo mã Git mỗi lần restart.
+# Để lưu vĩnh viễn mọi ảnh tải mới và dữ liệu chỉnh sửa trực tiếp trên web:
+# 1. Đổi `plan: free` thành `plan: starter` (7 USD/tháng)
+# 2. Mở comment đoạn `STORAGE_DIR` và `disk` dưới đây:
+#
+#      - key: STORAGE_DIR
+#        value: /var/data
+#    disk:
+#      name: tqk-media-storage
+#      mountPath: /var/data
+#      sizeGB: 5
+# ---------------------------------------------------------------------------
