@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trịnh Quốc Kiên Media — Nhiếp ảnh &amp; Quay dựng | Lưu giữ trọn vẹn từng khoảnh khắc</title>
+  <meta name="description" content="Trịnh Quốc Kiên Media — Nhiếp ảnh thương mại, chụp ảnh sự kiện và quay dựng phim chuyên nghiệp. Lưu giữ trọn vẹn cảm xúc và câu chuyện qua từng khung hình tĩnh lẫn thước phim sống động. Liên hệ 0374 086 886." />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Header kính mờ cố định -->
+  <header class="ev-header" id="top">
+    <div class="container ev-header-inner">
+      <a href="#top" class="ev-brand" id="brand-home-link" aria-label="Trang chủ Trịnh Quốc Kiên Media">
+        <span class="ev-brand-icon">
+          <img src="./assets/brand-logo.jpg" alt="Logo Trịnh Quốc Kiên Media" width="40" height="40" fetchpriority="high" decoding="sync" />
+        </span>
+        <span class="ev-brand-wordmark">
+          <strong id="studio-name-nav">Trịnh Quốc Kiên</strong>
+          <small>MEDIA PRODUCTION</small>
+        </span>
+      </a>
+
+      <nav class="ev-nav" aria-label="Điều hướng chính">
+        <a href="#top" class="ev-nav-link" data-nav="home">Trang chủ</a>
+        <a href="#album-tieu-bieu" class="ev-nav-link">Sản phẩm</a>
+        <div class="ev-nav-dropdown">
+          <button type="button" class="ev-nav-link ev-nav-drop-btn" aria-haspopup="true">
+            Dịch vụ <span class="ev-chevron">&#9662;</span>
+          </button>
+          <div class="ev-dropdown-menu">
+            <a href="#dich-vu" data-pick-service="Quay phim sự kiện / Recap">Quay phim sự kiện &amp; Recap</a>
+            <a href="#dich-vu" data-pick-service="Chụp ảnh sự kiện">Chụp ảnh sự kiện</a>
+            <a href="#dich-vu" data-pick-service="Phim giới thiệu doanh nghiệp">Quay phim giới thiệu doanh nghiệp</a>
+            <a href="#dich-vu" data-pick-service="TVC & Video sản phẩm">TVC &amp; Video quảng cáo sản phẩm</a>
+            <a href="#dich-vu" data-pick-service="Chụp ảnh sản phẩm / Thời trang">Chụp ảnh sản phẩm &amp; Thời trang</a>
+            <a href="#dich-vu" data-pick-service="Quay Flycam & Livestream">Flycam &amp; Livestream đa nền tảng</a>
+          </div>
+        </div>
+        <a href="#quy-trinh" class="ev-nav-link">Quy trình</a>
+        <a href="#gioi-thieu" class="ev-nav-link">Giới thiệu</a>
+        <a href="#bao-gia" class="ev-nav-link">Báo giá</a>
+        <a href="#lien-he" class="ev-nav-link">Liên hệ</a>
+        <button type="button" class="ev-nav-link ev-admin-link" id="open-admin-btn">Quản trị</button>
+      </nav>
+
+      <div class="ev-header-actions">
+        <button type="button" class="ev-theme-btn" id="theme-toggle-btn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng hoặc Tối">
+          <span class="theme-icon-moon">&#9790;</span>
+          <span class="theme-icon-sun">&#9728;</span>
+        </button>
+        <div class="ev-mode-pill" role="group" aria-label="Chuyển nhanh Ảnh hoặc Video">
+          <button type="button" class="ev-pill-half active" id="nav-pill-photo">Ảnh</button>
+          <button type="button" class="ev-pill-half" id="nav-pill-video">Video</button>
+        </div>
+        <button type="button" class="ev-mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở trình đơn">&#9776;</button>
+      </div>
+    </div>
+
+    <!-- THANH ĐIỀU HÀNH TRỰC TIẾP QUYỀN CAO NHẤT (CHỦ SỞ HỮU / SUPER ADMIN) — LIỀN KHỐI NGAY DƯỚI HEADER -->
+    <div id="owner-quick-bar" class="ev-owner-bar hidden" role="region" aria-label="Thanh điều hành Chủ sở hữu Toàn quyền">
+      <div class="container ev-owner-bar-inner">
+        <div class="ev-owner-badge-group">
+          <span class="ev-owner-crown">&#9733; QUYỀN CAO NHẤT · CHỦ SỞ HỮU</span>
+          <span id="owner-bar-summary" class="ev-owner-summary">Toàn quyền điều hành trực tiếp</span>
+        </div>
+        <div class="ev-owner-actions">
+          <button type="button" class="ev-owner-pill ev-owner-pill-primary" id="owner-new-project-btn">+ Đăng Album / Video</button>
+          <button type="button" class="ev-owner-pill is-on" id="owner-toggle-quickedit-btn">Sửa trực tiếp: BẬT</button>
+          <button type="button" class="ev-owner-pill" id="owner-open-panel-btn">Bảng điều khiển</button>
+          <button type="button" class="ev-owner-pill ev-owner-pill-ghost" id="owner-logout-quick-btn" title="Khoá quyền để xem như khách vãng lai">Khoá quyền</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile nav drawer -->
+    <div id="mobile-nav-drawer" class="ev-mobile-drawer hidden">
+      <a href="#top" data-mobile-nav="home">Trang chủ</a>
+      <a href="#album-tieu-bieu" data-mobile-nav="album">Album ảnh tiêu biểu</a>
+      <a href="#video-tieu-bieu" data-mobile-nav="video">Video tiêu biểu</a>
+      <a href="#dich-vu">Dịch vụ của chúng tôi</a>
+      <a href="#quy-trinh">Quy trình làm việc</a>
+      <a href="#gioi-thieu">Giới thiệu &amp; Đánh giá</a>
+      <a href="#bao-gia">Báo giá &amp; Liên hệ</a>
+      <button type="button" id="mobile-admin-btn">★ Quản trị Chủ sở hữu</button>
+    </div>
+    <div class="ev-scroll-progress" aria-hidden="true">
+      <div id="scroll-progress-bar" class="ev-scroll-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- CHẾ ĐỘ 1: TRANG CHỦ -->
+  <div id="home-view" class="is-entering">
+    <main>
+      <!-- Hero 2 cột chuyển sắc dịu #8DB9F0 · #E9E8F8 · #F5B69E -->
+      <section class="ev-masthead">
+        <div class="container ev-hero-grid">
+          <div class="ev-hero-copy">
+            <span class="ev-hero-kicker"><i></i>Nhiếp ảnh &amp; Quay dựng — Lưu giữ cảm xúc thật</span>
+            <h1 id="studio-tagline">Nhiếp ảnh &amp; Quay dựng — Lưu giữ trọn vẹn từng khoảnh khắc</h1>
+            <p class="ev-masthead-desc" id="studio-description">
+              Mỗi bức ảnh ngưng đọng một ánh nhìn, nụ cười không thể lặp lại; mỗi thước phim nối dài âm thanh và cảm xúc chân thực. Chúng tôi song hành cả chụp ảnh lẫn quay dựng để kể trọn câu chuyện sự kiện, thương hiệu và dấu ấn riêng của bạn.
+            </p>
+            <div class="ev-hero-actions">
+              <button type="button" class="ev-btn-accent" id="open-showreel-btn">&#9654; Xem Showreel tổng hợp</button>
+              <a href="#bao-gia" class="ev-btn-outline">Nhận báo giá nhanh &rarr;</a>
+            </div>
+            <div class="ev-stats-bar">
+              <div class="ev-stat-item"><strong id="stat-exp">8+</strong><span>năm kinh nghiệm</span></div>
+              <div class="ev-stat-item"><strong id="stat-projects">500+</strong><span>dự án đã bàn giao</span></div>
+              <div class="ev-stat-item"><strong id="stat-partners">120+</strong><span>đối tác &amp; thương hiệu</span></div>
+            </div>
+          </div>
+
+          <div class="ev-hero-visual" id="hero-showreel-card" tabindex="0" role="button" aria-label="Mở Showreel tổng hợp Trịnh Quốc Kiên Media">
+            <div class="ev-hero-visual-inner">
+              <img src="./assets/hero-artisan.jpg" alt="Showreel Trịnh Quốc Kiên Media" fetchpriority="high" decoding="sync" />
+              <div class="ev-hero-visual-scrim">
+                <span class="ev-hero-pill-tag">Nhiếp ảnh &middot; Phim 4K &middot; Xem Showreel</span>
+                <div class="ev-hero-play-btn" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+                <div class="ev-hero-visual-caption">
+                  <div>
+                    <strong>Trịnh Quốc Kiên Media — Khung hình &amp; Chuyển động</strong>
+                    <span>Ảnh chụp giàu thần thái &middot; Thước phim 4K cảm xúc &middot; Bàn giao nhanh 24h</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mục 1: Album ảnh tiêu biểu (Nhiếp ảnh thương mại — lên trước) -->
+      <section class="ev-section ev-section-white reveal-sec" id="album-tieu-bieu">
+        <div class="container">
+          <div class="ev-sec-head">
+            <div>
+              <span class="ev-eyebrow">NHIẾP ẢNH THƯƠNG MẠI</span>
+              <h2>Album ảnh tiêu biểu</h2>
+              <p class="ev-sec-sub">Xem trực tiếp trọn bộ album ảnh sắc nét giữ nguyên tỷ lệ gốc ngang &amp; dọc ngay trên trang, kèm liên kết mở thư mục Google Drive gốc.</p>
+            </div>
+            <button type="button" class="ev-outline-pill" id="toggle-all-albums-btn">Xem tất cả album &rarr;</button>
+          </div>
+
+          <div id="album-filter-bar" class="ev-filter-bar">
+            <div class="ev-filter-pills" id="album-cat-pills"></div>
+            <input type="search" id="album-search-input" class="ev-search-pill" placeholder="Tìm tên album, khách hàng..." />
+          </div>
+
+          <div id="album-grid" class="ev-album-grid"></div>
+          <p id="album-empty" class="ev-empty hidden">Chưa có album nào khớp với bộ lọc hiện tại.</p>
+        </div>
+      </section>
+
+      <!-- Mục 2: Video tiêu biểu (Sản phẩm quay dựng) -->
+      <section class="ev-section ev-section-flow-albums reveal-sec" id="video-tieu-bieu">
+        <div class="container">
+          <div class="ev-sec-head">
+            <div>
+              <span class="ev-eyebrow">SẢN PHẨM QUAY DỰNG</span>
+              <h2>Video tiêu biểu</h2>
+              <p class="ev-sec-sub">Thước phim recap sự kiện, TVC thương hiệu và phim doanh nghiệp — bấm vào từng thẻ để phát trực tiếp ngay trên trang.</p>
+            </div>
+            <button type="button" class="ev-outline-pill" id="toggle-all-videos-btn">Xem tất cả video &rarr;</button>
+          </div>
+
+          <div id="video-filter-bar" class="ev-filter-bar">
+            <div class="ev-filter-pills" id="video-cat-pills"></div>
+            <input type="search" id="video-search-input" class="ev-search-pill" placeholder="Tìm tên video, khách hàng..." />
+          </div>
+
+          <div id="video-grid" class="ev-video-grid"></div>
+          <p id="video-empty" class="ev-empty hidden">Chưa có video nào khớp với bộ lọc hiện tại.</p>
+        </div>
+      </section>
+
+      <!-- Mục 3: Chúng tôi làm gì (6 thẻ dịch vụ có icon SVG phối #8DB9F0 · #E9E8F8 · #F5B69E) -->
+      <section class="ev-section ev-section-white reveal-sec" id="dich-vu">
+        <div class="container">
+          <div class="ev-center-head">
+            <span class="ev-eyebrow">DỊCH VỤ SẢN XUẤT</span>
+            <h2>Chúng tôi làm gì</h2>
+            <p class="ev-center-sub">Giải pháp hình ảnh trọn gói từ khâu ý tưởng, tác nghiệp hiện trường đến hậu kỳ sắc nét cho doanh nghiệp và sự kiện.</p>
+            <span class="ev-accent-bar"></span>
+          </div>
+
+          <div class="ev-services-grid">
+            <article class="ev-service-card">
+              <div class="ev-service-icon ev-ico-sky" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="6" width="14" height="12" rx="2"/><polygon points="22 8 16 12 22 16 22 8"/>
+                </svg>
+              </div>
+              <h3>Quay phim sự kiện</h3>
+              <p>Recap, aftermovie, ghi hình hội nghị, lễ kỷ niệm, sự kiện doanh nghiệp và tiệc tất niên trọn gói.</p>
+              <div class="ev-service-tags">Quay 4K đa góc &middot; Dựng nhanh trong ngày</div>
+              <a href="#bao-gia" class="ev-card-link" data-pick-service="Quay phim sự kiện / Recap">Nhận báo giá gói này &rarr;</a>
+            </article>
+
+            <article class="ev-service-card">
+              <div class="ev-service-icon ev-ico-lav" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
+                </svg>
+              </div>
+              <h3>Chụp ảnh sự kiện</h3>
+              <p>Ảnh sự kiện giao nhanh, bắt đúng khoảnh khắc, hậu kỳ toàn bộ 100% đáp ứng truyền thông báo chí.</p>
+              <div class="ev-service-tags">Trả ảnh chọn lọc 24h &middot; Lưu trữ Drive gốc</div>
+              <a href="#bao-gia" class="ev-card-link" data-pick-service="Chụp ảnh sự kiện">Nhận báo giá gói này &rarr;</a>
+            </article>
+
+            <article class="ev-service-card">
+              <div class="ev-service-icon ev-ico-peach" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/>
+                </svg>
+              </div>
+              <h3>Phim giới thiệu doanh nghiệp</h3>
+              <p>Phim giới thiệu công ty, nhà máy, quy mô nhân sự và hồ sơ năng lực phục vụ đấu thầu, hợp tác.</p>
+              <div class="ev-service-tags">Kịch bản chi tiết &middot; Đạo diễn hình ảnh</div>
+              <a href="#bao-gia" class="ev-card-link" data-pick-service="Phim giới thiệu doanh nghiệp">Nhận báo giá gói này &rarr;</a>
+            </article>
+
+            <article class="ev-service-card">
+              <div class="ev-service-icon ev-ico-peach" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+              </div>
+              <h3>TVC &amp; video sản phẩm</h3>
+              <p>Quảng cáo thương mại, video giới thiệu sản phẩm mới và video ngắn chuẩn tỷ lệ đăng mạng xã hội.</p>
+              <div class="ev-service-tags">Chuẩn 16:9 &amp; 9:16 &middot; Chỉnh màu thương hiệu</div>
+              <a href="#bao-gia" class="ev-card-link" data-pick-service="TVC & Video sản phẩm">Nhận báo giá gói này &rarr;</a>
+            </article>
+
+            <article class="ev-service-card">
+              <div class="ev-service-icon ev-ico-sky" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+                </svg>
+              </div>
+              <h3>Chụp ảnh sản phẩm &amp; Thời trang</h3>
+              <p>Bộ ảnh lookbook, ẩm thực, đồ uống, chân dung lãnh đạo và profile doanh nghiệp chỉn chu từng ánh sáng.</p>
+              <div class="ev-service-tags">Đạo cụ &amp; ánh sáng &middot; Retouch tự nhiên</div>
+              <a href="#bao-gia" class="ev-card-link" data-pick-service="Chụp ảnh sản phẩm / Thời trang">Nhận báo giá gói này &rarr;</a>
+            </article>
+
+            <article class="ev-service-card">
+              <div class="ev-service-icon ev-ico-lav" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>
+                </svg>
+              </div>
+              <h3>Flycam &amp; Livestream đa nền tảng</h3>
+              <p>Góc quay trên không cho bất động sản, công trình, lễ khởi công và phát trực tiếp nhiều máy quay sắc nét.</p>
+              <div class="ev-service-tags">Cấp phép bay &middot; Bàn trộn tín hiệu</div>
+              <a href="#bao-gia" class="ev-card-link" data-pick-service="Quay Flycam & Livestream">Nhận báo giá gói này &rarr;</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mục 4: Quy trình làm việc 4 bước (Nối mượt từ Dịch vụ sang Thực thi) -->
+      <section class="ev-section ev-section-flow-lavender reveal-sec" id="quy-trinh">
+        <div class="container">
+          <div class="ev-center-head">
+            <span class="ev-eyebrow">QUY TRÌNH LÀM VIỆC</span>
+            <h2>4 bước đồng hành rõ ràng &amp; đúng hẹn</h2>
+            <p class="ev-process-lead">Rõ ràng từ lúc nhận yêu cầu đến khi bàn giao, có người phụ trách trực tiếp xuyên suốt từng dự án.</p>
+            <span class="ev-accent-bar"></span>
+          </div>
+
+          <div class="ev-process-grid">
+            <div class="ev-step">
+              <div class="ev-step-circle">1</div>
+              <h3>Tiếp nhận yêu cầu</h3>
+              <p>Trao đổi thời gian, địa điểm, quy mô và sản phẩm đầu ra. Tư vấn hạng mục tối ưu ngay từ cuộc gọi đầu tiên.</p>
+            </div>
+            <div class="ev-step">
+              <div class="ev-step-circle">2</div>
+              <h3>Báo giá trong ngày</h3>
+              <p>Gửi bảng dự toán chi tiết từng hạng mục ngay trong ngày. Chốt kịch bản và phân công nhân sự phụ trách.</p>
+            </div>
+            <div class="ev-step">
+              <div class="ev-step-circle">3</div>
+              <h3>Sản xuất hiện trường</h3>
+              <p>Quay, chụp, flycam, thu âm đúng giờ và đúng định hướng. Các gói dựng phim được kiểm soát kỹ nhịp dựng &amp; màu sắc.</p>
+            </div>
+            <div class="ev-step">
+              <div class="ev-step-circle">4</div>
+              <h3>Bàn giao sản phẩm</h3>
+              <p>Giao ảnh chọn lọc &amp; video recap nhanh trong ngày khi cần; chỉnh sửa bản hoàn chỉnh theo góp ý đến khi ưng ý.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mục 5: Giới thiệu & Đánh giá khách hàng (Mạch kể chuyện thống nhất) -->
+      <section class="ev-section ev-section-white reveal-sec" id="gioi-thieu">
+        <div class="container">
+          <div class="ev-clients-split">
+            <div class="ev-clients-copy">
+              <span class="ev-eyebrow">GIỚI THIỆU VỀ TRỊNH QUỐC KIÊN MEDIA</span>
+              <h2>Sự giao thoa giữa khung hình tĩnh lặng và thước phim sống động</h2>
+              <p>
+                Thời gian trôi qua không quay lại, và những khoảnh khắc đáng quý nhất — một cái bắt tay trang trọng, ánh mắt tự hào ngày ra mắt sản phẩm, hay không khí ấm áp của buổi hội ngộ — thường chỉ diễn ra trong vài giây ngắn ngủi. Nhiếp ảnh giúp ta giữ lại trọn vẹn thần thái tinh tế trong từng khung hình tĩnh để ngắm nhìn thật lâu, còn video nối dài nhịp điệu, âm thanh và hơi thở chân thực của câu chuyện.
+              </p>
+              <p>
+                Tại Trịnh Quốc Kiên Media, chụp ảnh và quay dựng luôn song hành hài hoà trên cùng một ngôn ngữ ánh sáng và cảm xúc. Từ những bộ ảnh sự kiện, sản phẩm, chân dung chỉn chu từng góc máy cho đến các thước phim recap, phim thương hiệu giàu chiều sâu — mỗi tác phẩm bàn giao qua Google Drive riêng đều là ký ức và tư liệu bền vững theo thời gian.
+              </p>
+            </div>
+
+            <div class="ev-harmony-grid">
+              <div class="ev-harmony-card ev-harmony-card--photo">
+                <div class="ev-harmony-icon ev-ico-sky" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
+                  </svg>
+                </div>
+                <div class="ev-harmony-body">
+                  <strong>Nhiếp ảnh lưu giữ thần thái</strong>
+                  <span>Bắt trọn khoảnh khắc tự nhiên không lặp lại, bố cục sáng rõ, hậu kỳ tỉ mỉ 100% từng bức ảnh.</span>
+                </div>
+              </div>
+              <div class="ev-harmony-card ev-harmony-card--video">
+                <div class="ev-harmony-icon ev-ico-peach" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="6" width="14" height="12" rx="2"/><polygon points="22 8 16 12 22 16 22 8"/>
+                  </svg>
+                </div>
+                <div class="ev-harmony-body">
+                  <strong>Thước phim nối dài cảm xúc</strong>
+                  <span>Ghi lại chuyển động, âm thanh và bầu không khí sống động với góc máy tinh tế, màu sắc hài hoà.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ev-testimonials-subblock">
+            <div class="ev-subblock-head">
+              <div>
+                <span class="ev-eyebrow" style="margin-bottom:4px;">TRẢI NGHIỆM KHÁCH HÀNG</span>
+                <h3>Khách hàng nói về chúng tôi</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ev-marquee-wrap">
+          <div class="ev-marquee-track" id="testimonials-track"></div>
+        </div>
+      </section>
+
+      <!-- Mục 6: Báo giá tham khảo & Liên hệ đặt lịch (Trong khung chuyển sắc mềm #8DB9F0 · #E9E8F8 · #F5B69E) -->
+      <section class="ev-section ev-section-white ev-section-compact-top reveal-sec" id="bao-gia">
+        <div class="container">
+          <div class="ev-quote-shell">
+            <div class="ev-quote-layout">
+              <div class="ev-pricing-col" id="lien-he">
+                <span class="ev-eyebrow">BÁO GIÁ &amp; LIÊN HỆ TRỰC TIẾP</span>
+                <h2>Nhận báo giá chi tiết trong ngày</h2>
+                <p class="ev-quote-lead">
+                  Cho chúng tôi biết ngày diễn ra sự kiện, địa điểm và sản phẩm mong muốn — tư vấn kèm phương án nhân sự qua Zalo hoặc điện thoại trong vòng 30 phút.
+                </p>
+
+                <div class="ev-price-list">
+                  <div class="ev-price-card">
+                    <div>
+                      <strong>Chụp ảnh Sự kiện / Sản phẩm</strong>
+                      <span>Hậu kỳ 100% ảnh, trả ảnh trong 24 giờ</span>
+                    </div>
+                    <em>Liên hệ</em>
+                  </div>
+                  <div class="ev-price-card">
+                    <div>
+                      <strong>Quay phim Sự kiện &amp; Recap</strong>
+                      <span>Trọn gói quay 4K, dựng nhạc &amp; chỉnh màu</span>
+                    </div>
+                    <em>Liên hệ</em>
+                  </div>
+                  <div class="ev-price-card">
+                    <div>
+                      <strong>Phim Doanh nghiệp &amp; TVC</strong>
+                      <span>Kịch bản, đạo diễn hình ảnh &amp; flycam</span>
+                    </div>
+                    <em>Liên hệ</em>
+                  </div>
+                </div>
+
+                <p class="ev-direct-contact-note">
+                  Mỗi dự án có đầu mối phụ trách xuyên suốt qua số <strong id="contact-phone-inline">0374 086 886</strong> (Điện thoại &middot; Zalo &middot; WhatsApp).
+                </p>
+
+                <div class="ev-direct-cta">
+                  <a href="tel:0374086886" id="cta-call" class="ev-btn-accent">Gọi 0374 086 886</a>
+                  <a href="https://zalo.me/0374086886" id="cta-zalo" target="_blank" rel="noopener noreferrer" class="ev-btn-outline">Nhắn Zalo</a>
+                  <a href="https://wa.me/84374086886" id="cta-whatsapp" target="_blank" rel="noopener noreferrer" class="ev-btn-outline">WhatsApp</a>
+                </div>
+              </div>
+
+              <form id="quote-form" class="ev-quote-form">
+                <h3>Gửi thông tin dự án của bạn</h3>
+                <div class="ev-form-row">
+                  <div class="ev-field">
+                    <label for="q-name">Họ và tên hoặc Thương hiệu *</label>
+                    <input id="q-name" name="name" type="text" required placeholder="Ví dụ: Anh Minh — Công ty ABC" />
+                  </div>
+                  <div class="ev-field">
+                    <label for="q-contact">Số điện thoại / Zalo hoặc Email *</label>
+                    <input id="q-contact" name="contact" type="text" required placeholder="Ví dụ: 0912 345 678" />
+                  </div>
+                </div>
+                <div class="ev-form-row">
+                  <div class="ev-field">
+                    <label for="q-service">Dịch vụ cần thực hiện</label>
+                    <select id="q-service" name="service">
+                      <option>Quay phim sự kiện / Recap</option>
+                      <option>Chụp ảnh sự kiện</option>
+                      <option>Phim giới thiệu doanh nghiệp</option>
+                      <option>TVC &amp; Video sản phẩm</option>
+                      <option>Chụp ảnh sản phẩm / Thời trang</option>
+                      <option>Quay Flycam &amp; Livestream</option>
+                    </select>
+                  </div>
+                  <div class="ev-field">
+                    <label for="q-budget">Ngân sách dự kiến</label>
+                    <select id="q-budget" name="budget">
+                      <option>Dưới 10 triệu</option>
+                      <option selected>10 – 25 triệu</option>
+                      <option>25 – 50 triệu</option>
+                      <option>Trên 50 triệu</option>
+                      <option>Cần tư vấn gói phù hợp</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="ev-field">
+                  <label for="q-message">Thời gian, địa điểm &amp; yêu cầu cụ thể *</label>
+                  <textarea id="q-message" name="message" rows="4" required placeholder="Ví dụ: Quay recap + chụp ảnh hội nghị khách hàng ngày 25 tại Hà Nội, cần trả ảnh nhanh trong ngày..."></textarea>
+                </div>
+                <div class="ev-form-footer">
+                  <button type="submit" class="ev-btn-dark" id="quote-submit-btn">Gửi yêu cầu báo giá &rarr;</button>
+                  <span id="quote-feedback" class="ev-feedback" role="status"></span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- CHẾ ĐỘ 2: TRANG CHI TIẾT ALBUM ẢNH DẠNG MASONRY -->
+  <section id="album-detail-view" class="ev-album-detail hidden" aria-live="polite">
+    <div class="container">
+      <div class="ev-ad-topbar">
+        <button type="button" class="ev-back-link" id="album-back-btn">&larr; Tất cả album</button>
+        <div class="ev-ad-top-actions">
+          <button type="button" class="ev-outline-pill" id="ad-slideshow-btn">&#9654; Trình chiếu</button>
+          <button type="button" class="ev-outline-pill" id="ad-share-btn">Chia sẻ Album</button>
+          <a id="ad-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="ev-btn-accent hidden">Xem Trọn Bộ Ảnh &rarr;</a>
+          <button type="button" class="ev-outline-pill" id="ad-book-btn">Đặt lịch chụp gói này</button>
+        </div>
+      </div>
+
+      <h1 id="ad-title" class="ev-ad-title"></h1>
+      <p id="ad-meta" class="ev-ad-meta"></p>
+      <p id="ad-summary" class="ev-ad-summary"></p>
+
+      <div id="ad-drive-banner" class="ev-ad-drive-banner hidden">
+        <div>
+          <strong id="ad-drive-title">Đang hiển thị trực tiếp trọn bộ ảnh trong album (giữ nguyên 100% tỷ lệ gốc ngang &amp; dọc).</strong>
+          <span id="ad-drive-sub">Cuộn trang để xem toàn bộ ảnh, bấm vào từng ảnh để phóng to hoặc mở thẳng thư mục Google Drive gốc.</span>
+        </div>
+        <a id="ad-drive-btn-banner" href="#" target="_blank" rel="noopener noreferrer" class="ev-btn-accent">Xem Trọn Bộ Ảnh</a>
+      </div>
+
+      <div id="ad-owner-toolbar" class="ev-ad-owner-bar hidden">
+        <div class="ev-ad-owner-main">
+          <div class="ev-ad-owner-head">
+            <span class="ev-owner-crown">&#9733; ĐIỀU HÀNH ALBUM TRỰC TIẾP</span>
+            <span id="ad-owner-msg" class="ev-ad-owner-msg">Di chuột vào từng ảnh bên dưới để <strong>★ Đặt làm bìa</strong> hoặc <strong>&times; Xoá lẻ ảnh</strong> ngay tại chỗ.</span>
+          </div>
+          <div class="ev-ad-owner-btns">
+            <label class="mini-btn accent-mini" style="cursor:pointer;">
+              + Thêm ảnh vào album
+              <input type="file" id="ad-owner-add-files" accept="image/png,image/jpeg,image/webp" multiple hidden />
+            </label>
+            <label class="mini-btn" style="cursor:pointer;">
+              + Thêm cả thư mục
+              <input type="file" id="ad-owner-add-folder" accept="image/png,image/jpeg,image/webp" webkitdirectory directory multiple hidden />
+            </label>
+            <select id="ad-owner-quality" class="mini-select-quality" aria-label="Chất lượng ảnh tải lên">
+              <option value="2k" selected>Nét 2K Retina (Khuyên dùng)</option>
+              <option value="4k">Siêu nét 4K Studio</option>
+              <option value="original">Ảnh gốc 100% (Không nén)</option>
+              <option value="hd">Full HD Tải nhanh</option>
+            </select>
+            <button type="button" class="mini-btn" id="ad-owner-reverse-btn">Đảo thứ tự ảnh</button>
+            <button type="button" class="mini-btn" id="ad-owner-hide-btn">Ẩn / Hiện với khách</button>
+            <button type="button" class="mini-btn" id="ad-owner-quickedit-btn">Sửa nhanh Tiêu đề &amp; Link Drive</button>
+            <button type="button" class="mini-btn" id="ad-owner-edit-btn">Mở form đầy đủ</button>
+          </div>
+        </div>
+
+        <form id="ad-owner-quickform" class="ev-ad-quickform hidden">
+          <div class="ev-ad-quickform-grid">
+            <input type="text" id="ad-qf-title" placeholder="Tên album..." required />
+            <input type="text" id="ad-qf-client" placeholder="Tên khách hàng..." />
+            <input type="text" id="ad-qf-category" placeholder="Danh mục..." list="category-suggestions" />
+            <input type="text" id="ad-qf-location" placeholder="Địa điểm..." />
+          </div>
+          <div class="ev-ad-quickform-grid ev-ad-quickform-wide">
+            <input type="text" id="ad-qf-drive" placeholder="Đường dẫn thư mục Google Drive gốc (https://drive.google.com/drive/folders/...)" />
+            <input type="text" id="ad-qf-summary" placeholder="Mô tả ngắn cho album..." />
+          </div>
+          <div class="ev-ad-quickform-actions">
+            <button type="submit" class="mini-btn accent-mini">Lưu ngay tại chỗ</button>
+            <button type="button" class="mini-btn" id="ad-qf-cancel-btn">Đóng khung sửa nhanh</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="ad-view-controls" class="ev-ad-view-bar">
+        <div class="ev-ad-view-left">
+          <span id="ad-total-badge" class="ev-ad-total-badge">0 ảnh sắc nét</span>
+          <div id="ad-jump-wrap" class="ev-ad-jump hidden">
+            <label for="ad-jump-input">Nhảy tới ảnh #</label>
+            <input type="number" id="ad-jump-input" min="1" placeholder="1" />
+            <button type="button" class="mini-btn" id="ad-jump-btn">Mở xem</button>
+          </div>
+        </div>
+        <div class="ev-ad-cols-switch" role="group" aria-label="Tuỳ chỉnh bố cục cột ảnh">
+          <span class="ev-ad-cols-label">Bố cục:</span>
+          <button type="button" class="ev-col-pill" data-ms-cols="2">2 cột lớn</button>
+          <button type="button" class="ev-col-pill active" data-ms-cols="3">3 cột chuẩn</button>
+          <button type="button" class="ev-col-pill" data-ms-cols="4">4 cột tổng quan</button>
+        </div>
+      </div>
+
+      <div id="ad-masonry" class="ev-masonry"></div>
+    </div>
+  </section>
+
+  <!-- DARK FOOTER (#141A2B) -->
+  <footer class="ev-footer">
+    <div class="container ev-footer-grid">
+      <div class="ev-footer-brand">
+        <div class="ev-brand ev-brand-light">
+          <span class="ev-brand-icon">
+            <img src="./assets/brand-logo.jpg" alt="Logo Trịnh Quốc Kiên Media" width="40" height="40" />
+          </span>
+          <span class="ev-brand-wordmark">
+            <strong id="studio-name-footer">Trịnh Quốc Kiên</strong>
+            <small>MEDIA PRODUCTION</small>
+          </span>
+        </div>
+        <p class="ev-footer-desc">
+          Lưu giữ những khoảnh khắc đáng giá qua nhiếp ảnh chỉn chu và thước phim giàu cảm xúc cho sự kiện, thương hiệu và doanh nghiệp.
+        </p>
+        <div class="ev-social-row">
+          <a id="link-facebook" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+          <a id="link-youtube" href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">&#9654;</a>
+          <a id="link-instagram" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">&#9673;</a>
+        </div>
+      </div>
+
+      <div class="ev-footer-col">
+        <h4>DỊCH VỤ CỦA CHÚNG TÔI</h4>
+        <a href="#dich-vu">Quay phim sự kiện &amp; Recap</a>
+        <a href="#dich-vu">Chụp ảnh sự kiện</a>
+        <a href="#dich-vu">Phim giới thiệu doanh nghiệp</a>
+        <a href="#dich-vu">TVC &amp; Video sản phẩm</a>
+        <a href="#dich-vu">Chụp ảnh sản phẩm &amp; Lookbook</a>
+        <a href="#dich-vu">Flycam &amp; Livestream</a>
+      </div>
+
+      <div class="ev-footer-col">
+        <h4>TRỊNH QUỐC KIÊN MEDIA</h4>
+        <p id="contact-location">Hà Nội · TP. Hồ Chí Minh · Nhận lịch toàn quốc</p>
+        <p>Email: <strong id="contact-email">kientri31@gmail.com</strong></p>
+        <p>Hotline / Zalo / WhatsApp: <strong id="contact-phone">0374 086 886</strong></p>
+        <button type="button" class="ev-footer-admin-btn" id="footer-admin-btn">Đăng nhập trang Quản trị &rarr;</button>
+      </div>
+    </div>
+
+    <div class="container ev-footer-bottom">
+      <div class="ev-footer-copy">
+        <span>&copy; <span id="footer-year">2026</span> Trịnh Quốc Kiên Media</span>
+        <a href="#bao-gia">Liên hệ đặt lịch</a>
+      </div>
+      <div class="ev-footer-tools">
+        <div class="ev-footer-search">
+          <input type="search" id="footer-search-input" placeholder="Tìm kiếm dự án..." aria-label="Tìm kiếm dự án" />
+          <span aria-hidden="true">&#128269;</span>
+        </div>
+        <button type="button" class="ev-footer-theme-btn" id="footer-theme-btn" aria-label="Đổi giao diện Sáng Tối">&#9790;</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cụm nút nổi góc dưới-phải (tự gọn thông minh & hỗ trợ cuộn nhanh lên đầu trang) -->
+  <div class="ev-float-cta" id="float-cta-wrap">
+    <div class="ev-float-top-row">
+      <button type="button" id="back-to-top-btn" class="ev-float-top-btn hidden" title="Cuộn mượt lên đầu trang" aria-label="Cuộn lên đầu trang">&uarr;</button>
+      <button type="button" id="float-minimize-btn" class="ev-float-min-btn" title="Thu gọn hoặc mở rộng nút liên hệ nổi" aria-label="Thu gọn hoặc mở rộng nút liên hệ">&#8211;</button>
+    </div>
+    <div id="float-contact-group" class="ev-float-contact-group">
+      <a href="tel:0374086886" id="float-call-btn" class="ev-float-call">
+        <span class="ev-float-ico">&#9742;</span>
+        <span id="float-call-text">0374.086.886</span>
+      </a>
+      <a href="https://zalo.me/0374086886" id="float-zalo-btn" target="_blank" rel="noopener noreferrer" class="ev-float-zalo">
+        <span class="ev-zalo-badge">Zalo</span>
+        <span>Chat Zalo</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- MODAL 1: VIDEO CINEMA LIGHTBOX NỀN TỐI -->
+  <div id="video-lightbox-modal" class="ev-cinema-modal hidden" role="dialog" aria-modal="true" aria-labelledby="vlb-title">
+    <div class="ev-cinema-backdrop" data-close-modal="video-lightbox-modal"></div>
+    <button type="button" class="ev-cinema-close" data-close-modal="video-lightbox-modal" aria-label="Đóng trình phát">&times;</button>
+
+    <div class="ev-cinema-box">
+      <h3 id="vlb-title" class="ev-cinema-title"></h3>
+      <p id="vlb-meta" class="ev-cinema-meta"></p>
+
+      <div id="vlb-stage" class="ev-cinema-stage"></div>
+
+      <div id="vlb-playlist" class="ev-cinema-playlist hidden"></div>
+
+      <div class="ev-cinema-actions">
+        <button type="button" id="vlb-photos-btn" class="ev-cinema-pill hidden">Xem bộ ảnh hậu trường</button>
+        <a id="vlb-drive-btn" href="#" target="_blank" rel="noopener noreferrer" class="ev-cinema-pill ev-cinema-pill-gold hidden">Mở Thư Mục Gốc &rarr;</a>
+        <a href="#bao-gia" class="ev-cinema-pill" id="vlb-quote-btn">Đặt lịch sản xuất tương tự</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: FULLSCREEN PHOTO LIGHTBOX PRO NỀN TỐI (ZOOM 2X · SLIDESHOW · TẢI ẢNH · FILMSTRIP) -->
+  <div id="photo-lightbox-modal" class="ev-cinema-modal hidden" role="dialog" aria-modal="true" aria-label="Xem ảnh toàn màn hình">
+    <div class="ev-cinema-backdrop" data-close-modal="photo-lightbox-modal"></div>
+    <button type="button" class="ev-cinema-close" data-close-modal="photo-lightbox-modal" aria-label="Đóng ảnh">&times;</button>
+    <div class="ev-photo-lb-top">
+      <div class="ev-photo-lb-info">
+        <span id="plb-counter">1 / 10</span>
+        <span id="plb-res-badge" class="ev-photo-res-badge hidden"></span>
+        <span id="plb-caption" class="ev-photo-lb-caption"></span>
+      </div>
+      <div class="ev-photo-lb-tools">
+        <button type="button" id="plb-slideshow-btn" class="ev-photo-tool-pill" title="Tự động trình chiếu ảnh (Phím cách)">&#9654; Trình chiếu</button>
+        <button type="button" id="plb-zoom-btn" class="ev-photo-tool-pill" title="Phóng to điểm ảnh gốc sắc nét (Nhấp vào ảnh)">Phóng to HD</button>
+        <a id="plb-download-btn" href="#" download class="ev-photo-tool-pill" title="Tải bức ảnh gốc đang xem về máy">&#8595; Tải ảnh gốc</a>
+        <a id="plb-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="ev-btn-accent hidden">Xem Trọn Bộ Ảnh &rarr;</a>
+      </div>
+    </div>
+    <button type="button" id="plb-prev" class="ev-photo-nav ev-photo-prev" aria-label="Ảnh trước">&#8249;</button>
+    <div class="ev-photo-lb-stage" id="plb-stage">
+      <img id="plb-img" src="" alt="" />
+    </div>
+    <button type="button" id="plb-next" class="ev-photo-nav ev-photo-next" aria-label="Ảnh tiếp theo">&#8250;</button>
+    <div id="plb-filmstrip" class="ev-photo-filmstrip" aria-label="Dải ảnh thu nhỏ chuyển nhanh"></div>
+  </div>
+
+  <!-- MODAL 3: TRUNG TÂM QUẢN TRỊ TỐI CAO (CHỦ SỞ HỮU TOÀN QUYỀN — SUPER ADMIN) -->
+  <div id="admin-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+    <div class="modal-backdrop" data-close-modal="admin-modal"></div>
+    <div class="modal-panel admin-panel">
+      <div class="admin-header">
+        <div>
+          <div class="admin-root-kicker">
+            <span class="ev-owner-crown">&#9733; OWNER · SUPER ADMIN</span>
+            <span class="admin-root-status" id="admin-role-badge">Quyền cao nhất của Chủ sở hữu</span>
+          </div>
+          <h3 id="admin-title" style="margin:6px 0 0;">Trung tâm Điều hành Toàn quyền — Trịnh Quốc Kiên Media</h3>
+        </div>
+        <button type="button" class="modal-close-inline" data-close-modal="admin-modal" aria-label="Đóng quản trị">&times;</button>
+      </div>
+
+      <div id="admin-login-view" class="admin-login">
+        <p>Kích hoạt <strong>Quyền Chủ Sở Hữu Tối Cao (Super Admin)</strong> để sửa trực tiếp ngay trên trang, đăng trọn bộ Album không giới hạn ảnh, ghim/ẩn/sắp xếp dự án, đổi thương hiệu và sao lưu toàn hệ thống.</p>
+        <p class="admin-hint">Mật khẩu Chủ sở hữu mặc định: <code>media2026</code></p>
+        <form id="admin-login-form" class="admin-login-form">
+          <input type="password" id="admin-passcode-input" placeholder="Nhập mật khẩu Chủ sở hữu..." required />
+          <button type="submit" class="ev-btn-accent">Kích hoạt Toàn quyền</button>
+        </form>
+        <label class="admin-remember-row">
+          <input type="checkbox" id="admin-remember-device" checked />
+          <span>Ghi nhớ quyền Chủ sở hữu vĩnh viễn trên thiết bị này (tự mở thanh điều hành mỗi lần vào web)</span>
+        </label>
+        <div style="margin-top:12px;">
+          <button type="button" class="mini-btn accent-mini" id="admin-quick-default-btn">&#9733; Mở nhanh bằng mật khẩu mặc định (media2026)</button>
+        </div>
+        <p id="admin-login-error" class="error-text"></p>
+      </div>
+
+      <div id="admin-dashboard-view" class="admin-dashboard hidden">
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab active" data-admin-tab="projects">Sản phẩm (<span id="admin-project-count">0</span>)</button>
+          <button type="button" class="admin-tab" data-admin-tab="inquiries">Báo giá khách gửi (<span id="admin-inquiry-count">0</span>)</button>
+          <button type="button" class="admin-tab" data-admin-tab="studio">Thương hiệu &amp; Giao diện</button>
+          <button type="button" class="admin-tab" data-admin-tab="security">Bảo mật &amp; Toàn quyền Root</button>
+          <button type="button" class="admin-logout-btn" id="admin-logout-btn">Khoá quyền</button>
+        </div>
+
+        <div class="admin-pane" id="pane-projects">
+          <div class="admin-split">
+            <form id="project-form" class="admin-form">
+              <h4 id="project-form-heading">Thêm sản phẩm mới</h4>
+              <input type="hidden" id="p-id" />
+              <input type="hidden" id="p-thumbnail" />
+
+              <div class="ev-field">
+                <label for="p-title">Tên dự án / Video / Album *</label>
+                <input id="p-title" type="text" required placeholder="Ví dụ: Recap | Gala Kỷ Niệm 10 Năm — Công ty ABC" />
+              </div>
+
+              <div class="ev-form-row">
+                <div class="ev-field">
+                  <label for="p-mediaType">Mục hiển thị *</label>
+                  <select id="p-mediaType">
+                    <option value="photo" selected>Album ảnh tiêu biểu (Không giới hạn số lượng — xem trực tiếp toàn bộ)</option>
+                    <option value="video">Video tiêu biểu (Xem trực tiếp)</option>
+                  </select>
+                </div>
+                <div class="ev-field">
+                  <label for="p-category">Danh mục *</label>
+                  <input id="p-category" type="text" required placeholder="Ví dụ: Chụp ảnh sự kiện, Quay phim sự kiện..." list="category-suggestions" />
+                  <datalist id="category-suggestions">
+                    <option value="Chụp ảnh sự kiện"></option>
+                    <option value="Chụp ảnh sản phẩm"></option>
+                    <option value="Chụp ảnh doanh nghiệp"></option>
+                    <option value="Thời trang &amp; Chân dung"></option>
+                    <option value="Quay phim sự kiện"></option>
+                    <option value="Phim doanh nghiệp"></option>
+                    <option value="TVC &amp; Video sản phẩm"></option>
+                  </datalist>
+                </div>
+              </div>
+
+              <div class="ev-form-row">
+                <div class="ev-field">
+                  <label for="p-client">Tên khách hàng</label>
+                  <input id="p-client" type="text" placeholder="Ví dụ: An Yên Resort" />
+                </div>
+                <div class="ev-field">
+                  <label for="p-location">Địa điểm</label>
+                  <input id="p-location" type="text" placeholder="Ví dụ: Hà Nội, Đà Nẵng..." />
+                </div>
+              </div>
+
+              <div class="ev-form-row">
+                <div class="ev-field">
+                  <label for="p-year">Năm thực hiện</label>
+                  <input id="p-year" type="text" value="2026" />
+                </div>
+                <div class="ev-field">
+                  <label for="p-duration">Thời lượng / Quy mô</label>
+                  <input id="p-duration" type="text" placeholder="Tự điền khi tải ảnh/video hoặc VD: Trọn bộ 250 ảnh" />
+                </div>
+              </div>
+
+              <div class="ev-field">
+                <label for="p-role">Vai trò đảm nhận / Thiết bị</label>
+                <input id="p-role" type="text" placeholder="Ví dụ: Quay 2 máy 4K, Flycam & Chỉnh màu" />
+              </div>
+
+              <!-- Khu vực tải tệp Video từ máy -->
+              <div class="gallery-upload-box video-upload-box hidden" id="p-video-upload-box">
+                <label style="display:block;font-weight:600;margin-bottom:8px;">Video quay dựng — Phát trực tiếp trên trang *</label>
+                <div class="dropzone-area">
+                  <label class="ev-btn-accent" style="cursor:pointer;display:inline-flex;">
+                    + Chọn tệp Video từ máy (.MP4, .MOV, .WebM)
+                    <input type="file" id="p-video-files" accept="video/mp4,video/webm,video/quicktime,.mp4,.mov,.webm,.m4v" multiple hidden />
+                  </label>
+                  <p class="dropzone-hint">Hỗ trợ video ngang <strong>16:9</strong> lẫn dọc <strong>9:16</strong> hoặc kéo thả tệp video vào khung này. Hệ thống tự lấy khung hình bìa &amp; thời lượng.</p>
+                </div>
+
+                <div class="upload-row" style="margin-top: 8px;">
+                  <input id="p-add-video-url" type="text" placeholder="Hoặc dán link YouTube, Vimeo, tệp video Google Drive, link .mp4..." />
+                  <button type="button" class="upload-btn" id="p-add-video-url-btn">+ Thêm link video</button>
+                </div>
+
+                <div class="gallery-manager-bar">
+                  <span id="p-video-count-label">Chưa có video nào (tải tệp từ máy hoặc dán link video)</span>
+                  <span id="p-video-progress" class="upload-progress"></span>
+                  <button type="button" class="mini-btn danger hidden" id="p-clear-videos-btn">Xoá hết video</button>
+                </div>
+
+                <div id="p-video-list" class="admin-video-list"></div>
+              </div>
+
+              <!-- Khu vực tải trọn bộ ảnh Album không giới hạn số lượng -->
+              <div class="gallery-upload-box" id="p-dropzone">
+                <div class="upload-quality-bar">
+                  <label id="p-gallery-box-label" for="p-upload-quality" style="font-weight:600;">Trọn bộ ảnh Album — Khách xem trực tiếp toàn bộ trên trang (Không giới hạn số lượng) *</label>
+                  <div class="upload-quality-picker">
+                    <span>Độ nét hiển thị:</span>
+                    <select id="p-upload-quality" aria-label="Chuẩn độ nét ảnh tải lên">
+                      <option value="2k" selected>2K Retina Sắc nét (2560px · Q92 — Khuyên dùng)</option>
+                      <option value="4k">4K Ultra Studio (3840px · Q95 — Cực nét)</option>
+                      <option value="original">Ảnh gốc 100% (Giữ nguyên tệp không nén)</option>
+                      <option value="hd">Full HD Tải nhanh (1920px · Q88)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="dropzone-area">
+                  <div class="dropzone-actions">
+                    <label class="ev-btn-dark" style="cursor:pointer;display:inline-flex;">
+                      + Chọn nhiều ảnh từ máy
+                      <input type="file" id="p-gallery-files" accept="image/png,image/jpeg,image/webp" multiple hidden />
+                    </label>
+                    <label class="ev-btn-accent" style="cursor:pointer;display:inline-flex;">
+                      + Chọn cả thư mục ảnh
+                      <input type="file" id="p-gallery-folder" accept="image/png,image/jpeg,image/webp" webkitdirectory directory multiple hidden />
+                    </label>
+                  </div>
+                  <p class="dropzone-hint">Tải lên <strong>không giới hạn số lượng ảnh</strong> hoặc kéo thả cả thư mục ảnh vào đây. Xử lý đa bước chống vỡ hạt chuẩn <strong>2K Retina / 4K / Ảnh gốc</strong>, giữ nguyên 100% tỷ lệ gốc ngang &amp; dọc và màu sắc trung thực.</p>
+                </div>
+
+                <div class="upload-row" style="margin-top: 8px;">
+                  <input id="p-add-url-input" type="text" placeholder="Hoặc dán thêm đường dẫn ảnh (https://...)" />
+                  <button type="button" class="upload-btn" id="p-add-url-btn">+ Thêm ảnh</button>
+                </div>
+
+                <div class="gallery-manager-bar">
+                  <span id="p-gallery-count-label">Chưa có ảnh nào trong album</span>
+                  <span id="p-upload-progress" class="upload-progress"></span>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                    <button type="button" class="mini-btn hidden" id="p-reverse-gallery-btn">Đảo thứ tự ảnh</button>
+                    <button type="button" class="mini-btn accent-mini hidden" id="p-preview-draft-btn">Xem thử như khách &rarr;</button>
+                    <button type="button" class="mini-btn danger hidden" id="p-clear-gallery-btn">Xoá tất cả ảnh</button>
+                  </div>
+                </div>
+                <div id="p-upload-bar-wrap" class="upload-bar-wrap hidden" aria-hidden="true">
+                  <div id="p-upload-bar" class="upload-bar-fill"></div>
+                </div>
+
+                <div id="p-gallery-grid" class="admin-gallery-grid"></div>
+              </div>
+
+              <div class="ev-field">
+                <label for="p-mediaUrl">Đường dẫn gốc Google Drive / Thư mục ảnh trọn bộ (mở trực tiếp khi bấm "Xem Trọn Bộ Ảnh")</label>
+                <input id="p-mediaUrl" type="text" placeholder="https://drive.google.com/drive/folders/..." />
+              </div>
+
+              <div class="ev-field">
+                <label for="p-summary">Mô tả ngắn</label>
+                <textarea id="p-summary" rows="2" placeholder="Bối cảnh quay chụp, điểm nhấn hình ảnh..."></textarea>
+              </div>
+
+              <div class="admin-owner-flags">
+                <label class="admin-flag-check">
+                  <input type="checkbox" id="p-pinned" />
+                  <span><strong>&#9733; Ghim lên đầu danh sách</strong> (luôn xuất hiện đầu tiên ngoài trang chủ)</span>
+                </label>
+                <label class="admin-flag-check">
+                  <input type="checkbox" id="p-hidden" />
+                  <span><strong>Ẩn tạm với khách truy cập</strong> (chỉ Chủ sở hữu nhìn thấy để duyệt riêng)</span>
+                </label>
+              </div>
+
+              <div class="ev-form-footer">
+                <button type="submit" class="ev-btn-accent" id="save-project-btn">Lưu sản phẩm</button>
+                <button type="button" class="ev-btn-outline hidden" id="cancel-edit-btn">Hủy chỉnh sửa</button>
+                <span id="project-form-msg" class="ev-feedback"></span>
+              </div>
+            </form>
+
+            <div class="admin-list-wrap">
+              <div class="admin-list-head-row">
+                <h4 style="margin:0;">Điều phối sản phẩm</h4>
+                <div class="admin-bulk-root-btns">
+                  <button type="button" class="mini-btn" id="admin-unhide-all-btn" title="Mở hiển thị tất cả dự án đang ẩn">Hiện tất cả</button>
+                  <button type="button" class="mini-btn danger" id="admin-clear-samples-btn" title="Xoá 14 dự án mẫu mặc định, chỉ giữ lại các bộ ảnh/video của bạn">Dọn sạch dự án mẫu</button>
+                </div>
+              </div>
+
+              <div class="admin-filter-row">
+                <input type="search" id="admin-project-search" placeholder="Tìm nhanh dự án trong quản trị..." />
+                <select id="admin-project-filter" aria-label="Lọc loại dự án">
+                  <option value="all">Tất cả</option>
+                  <option value="custom">Dự án của tôi</option>
+                  <option value="photo">Album ảnh</option>
+                  <option value="video">Video</option>
+                  <option value="pinned">Đang ghim ★</option>
+                  <option value="hidden">Đang ẩn</option>
+                </select>
+              </div>
+
+              <div class="admin-backup-bar">
+                <div class="admin-storage-note" id="admin-server-storage-note">Lưu vĩnh viễn trên máy chủ (db.json). Toàn quyền Sao lưu, Gộp thêm hoặc Ghi đè 100% hệ thống (.json).</div>
+                <div class="admin-backup-actions">
+                  <button type="button" class="mini-btn accent-mini" id="admin-copy-json-btn">Sao chép mã JSON</button>
+                  <button type="button" class="mini-btn" id="admin-export-json-btn">Tải tệp (.json)</button>
+                  <label class="mini-btn" style="cursor:pointer;">
+                    Khôi phục tệp (.json)
+                    <input type="file" id="admin-import-json-file" accept="application/json,.json,.txt" hidden />
+                  </label>
+                  <button type="button" class="mini-btn" id="admin-toggle-paste-btn">Dán mã khôi phục</button>
+                  <select id="admin-import-mode" class="mini-select" title="Chế độ khôi phục dữ liệu">
+                    <option value="merge" selected>Chế độ: Gộp thêm dự án mới</option>
+                    <option value="overwrite">Chế độ: Ghi đè 100% hệ thống</option>
+                  </select>
+                </div>
+                <div id="admin-copy-panel" class="admin-inline-io hidden">
+                  <div class="admin-inline-io-hint">Mã dữ liệu toàn hệ thống đã được bôi đen — nhấn Ctrl+C nếu cần sao chép lại:</div>
+                  <textarea id="admin-copy-output" readonly></textarea>
+                </div>
+                <div id="admin-paste-panel" class="admin-inline-io hidden">
+                  <textarea id="admin-paste-input" placeholder="Dán (Ctrl+V) mã JSON sao lưu vào đây..."></textarea>
+                  <div>
+                    <button type="button" class="mini-btn accent-mini" id="admin-apply-paste-btn">Áp dụng khôi phục</button>
+                  </div>
+                </div>
+              </div>
+              <div id="admin-project-list" class="admin-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-pane hidden" id="pane-inquiries">
+          <div class="admin-inquiries-toolbar">
+            <div>
+              <strong>Danh sách yêu cầu báo giá &amp; đặt lịch từ khách hàng</strong>
+              <p class="admin-storage-note" style="margin:2px 0 0;">Cập nhật tiến độ tư vấn, lưu ghi chú nội bộ hoặc xuất bảng CSV/Excel.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="mini-btn accent-mini" id="admin-export-inquiries-btn">Xuất danh sách (.CSV)</button>
+              <button type="button" class="mini-btn danger" id="admin-clear-inquiries-btn">Xoá toàn bộ báo giá</button>
+            </div>
+          </div>
+          <div id="admin-inquiry-list" class="inquiry-list"></div>
+        </div>
+
+        <div class="admin-pane hidden" id="pane-studio">
+          <form id="studio-form" class="admin-form studio-form">
+            <h4 style="margin:0;">Toàn quyền Thương hiệu, Logo &amp; Giao diện Trang chủ</h4>
+
+            <div class="ev-form-row">
+              <div class="admin-brand-asset-card">
+                <img id="s-logo-preview" src="./assets/brand-logo.jpg" alt="Xem trước Logo" class="admin-logo-thumb" />
+                <div style="display:grid;gap:6px;min-width:0;">
+                  <strong style="font-size:0.86rem;">Logo thương hiệu (Header &amp; Footer)</strong>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <label class="mini-btn accent-mini" style="cursor:pointer;">
+                      Tải Logo mới
+                      <input type="file" id="s-logo-file" accept="image/png,image/jpeg,image/webp" hidden />
+                    </label>
+                    <button type="button" class="mini-btn" id="s-reset-logo-btn">Mặc định</button>
+                  </div>
+                  <input id="s-logoUrl" type="hidden" />
+                </div>
+              </div>
+
+              <div class="admin-brand-asset-card">
+                <img id="s-hero-preview" src="./assets/hero-artisan.jpg" alt="Xem trước ảnh Showreel" class="admin-hero-thumb" />
+                <div style="display:grid;gap:6px;min-width:0;">
+                  <strong style="font-size:0.86rem;">Ảnh bìa khung Showreel đầu trang</strong>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <label class="mini-btn accent-mini" style="cursor:pointer;">
+                      Tải ảnh bìa mới
+                      <input type="file" id="s-hero-file" accept="image/png,image/jpeg,image/webp" hidden />
+                    </label>
+                    <button type="button" class="mini-btn" id="s-reset-hero-btn">Mặc định</button>
+                  </div>
+                  <input id="s-heroCoverUrl" type="hidden" />
+                </div>
+              </div>
+            </div>
+
+            <div class="ev-form-row">
+              <div class="ev-field">
+                <label for="s-name">Tên thương hiệu / Cá nhân *</label>
+                <input id="s-name" type="text" required />
+              </div>
+              <div class="ev-field">
+                <label for="s-phone">Số điện thoại / Zalo / WhatsApp</label>
+                <input id="s-phone" type="text" />
+              </div>
+            </div>
+            <div class="ev-field">
+              <label for="s-tagline">Tiêu đề lớn mở đầu trang chủ *</label>
+              <input id="s-tagline" type="text" required />
+            </div>
+            <div class="ev-field">
+              <label for="s-description">Lời giới thiệu mở đầu (Nhiếp ảnh &amp; Quay dựng)</label>
+              <textarea id="s-description" rows="3"></textarea>
+            </div>
+            <div class="ev-form-row admin-three-cols">
+              <div class="ev-field">
+                <label for="s-expYears">Chỉ số 1: Năm kinh nghiệm</label>
+                <input id="s-expYears" type="text" placeholder="8+" />
+              </div>
+              <div class="ev-field">
+                <label for="s-projectsCount">Chỉ số 2: Dự án bàn giao</label>
+                <input id="s-projectsCount" type="text" placeholder="500+" />
+              </div>
+              <div class="ev-field">
+                <label for="s-partnersCount">Chỉ số 3: Đối tác đồng hành</label>
+                <input id="s-partnersCount" type="text" placeholder="120+" />
+              </div>
+            </div>
+            <div class="ev-form-row">
+              <div class="ev-field">
+                <label for="s-email">Email liên hệ</label>
+                <input id="s-email" type="email" />
+              </div>
+              <div class="ev-field">
+                <label for="s-location">Khu vực hoạt động</label>
+                <input id="s-location" type="text" />
+              </div>
+            </div>
+            <div class="ev-form-row">
+              <div class="ev-field">
+                <label for="s-showreelTitle">Tiêu đề Video Showreel</label>
+                <input id="s-showreelTitle" type="text" placeholder="Showreel — Trịnh Quốc Kiên Media" />
+              </div>
+              <div class="ev-field">
+                <label for="s-showreelUrl">Đường dẫn Video Showreel (MP4 / YouTube / Drive)</label>
+                <input id="s-showreelUrl" type="text" />
+              </div>
+            </div>
+            <div class="ev-form-row admin-three-cols">
+              <div class="ev-field">
+                <label for="s-facebook">Link Facebook</label>
+                <input id="s-facebook" type="text" placeholder="https://facebook.com/..." />
+              </div>
+              <div class="ev-field">
+                <label for="s-youtube">Link YouTube</label>
+                <input id="s-youtube" type="text" placeholder="https://youtube.com/..." />
+              </div>
+              <div class="ev-field">
+                <label for="s-instagram">Link Instagram</label>
+                <input id="s-instagram" type="text" placeholder="https://instagram.com/..." />
+              </div>
+            </div>
+            <div class="ev-form-footer">
+              <button type="submit" class="ev-btn-accent">Lưu toàn bộ Thương hiệu &amp; Giao diện</button>
+              <span id="studio-form-msg" class="ev-feedback"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-pane hidden" id="pane-security">
+          <div class="admin-health-card" id="admin-health-card">
+            <div class="admin-health-head">
+              <div>
+                <strong>Chẩn đoán Hệ thống &amp; Kho lưu trữ Thời gian thực</strong>
+                <span id="health-status-pill" class="admin-health-pill">&#9679; Đang hoạt động mượt</span>
+              </div>
+              <button type="button" class="mini-btn accent-mini" id="admin-refresh-health-btn">&#8635; Đồng bộ &amp; Làm mới bộ đệm</button>
+            </div>
+            <div class="admin-health-metrics" id="admin-health-metrics">
+              <div class="admin-metric-box"><strong id="hm-projects">--</strong><span>Tổng sản phẩm</span></div>
+              <div class="admin-metric-box"><strong id="hm-photos">--</strong><span>Tổng số ảnh sắc nét</span></div>
+              <div class="admin-metric-box"><strong id="hm-videos">--</strong><span>Tổng số video</span></div>
+              <div class="admin-metric-box"><strong id="hm-storage">--</strong><span>Dung lượng lưu trữ</span></div>
+            </div>
+          </div>
+
+          <div class="admin-health-card" id="admin-deploy-card" style="margin-top: 14px;">
+            <div class="admin-health-head">
+              <div>
+                <strong>Đóng gói Triển khai Website (GitHub &middot; Render &middot; Railway)</strong>
+                <span class="admin-storage-note" id="admin-storage-mode-note" style="display:block;margin-top:4px;">
+                  Tải gói mã nguồn chuẩn Cloud để đẩy lên GitHub và triển khai website thật, hoặc tải bản sao lưu toàn hệ thống kèm ảnh gốc.
+                </span>
+              </div>
+            </div>
+            <div class="admin-backup-actions" style="margin-top: 10px;">
+              <a id="deploy-open-portal-btn" class="mini-btn accent-mini" href="/tai-ve" target="_blank" rel="noopener noreferrer">&#8599; Mở Cổng Tải Chia Nhỏ An Toàn (Khuyên dùng)</a>
+              <a id="deploy-dl-full-btn" class="mini-btn" href="#" download="trinh-quoc-kien-media-website.zip">&#8595; Tải Trọn Bộ Website + 277 Ảnh (.ZIP)</a>
+              <a id="deploy-dl-web-btn" class="mini-btn" href="#" download="trinh-quoc-kien-media-web-upload.zip">&#8595; Tải Gói Gọn Kéo-Thả Web GitHub (.ZIP)</a>
+              <a id="deploy-dl-backup-btn" class="mini-btn" href="#" download="trinh-quoc-kien-media-full-backup.json">&#8595; Sao Lưu Toàn Hệ Thống Kèm Ảnh Gốc (.JSON)</a>
+            </div>
+          </div>
+
+          <div class="admin-security-grid">
+            <div class="admin-form">
+              <h4 style="margin:0;">Cấp độ Quyền hạn Hiện tại: CHỦ SỞ HỮU TỐI CAO (OWNER / ROOT)</h4>
+              <p class="admin-storage-note" style="margin:0;">
+                Tài khoản của bạn đang nắm giữ quyền điều hành cao nhất trên toàn hệ thống website Trịnh Quốc Kiên Media:
+              </p>
+              <ul class="admin-priv-list">
+                <li><strong>&#10003; Điều hành trực tiếp trên trang:</strong> Ghim đầu (★), đổi vị trí (&larr;/&rarr;), ẩn/hiện riêng tư, sửa &amp; xoá ngay trên từng thẻ dự án.</li>
+                <li><strong>&#10003; Biên tập trực tiếp trong trang Album Masonry:</strong> Sửa nhanh tiêu đề &amp; link Drive tại chỗ, tải nối thêm ảnh/thư mục, chọn ảnh bìa (★) hoặc xoá lẻ từng bức ảnh ngay khi đang xem album.</li>
+                <li><strong>&#10003; Không giới hạn dung lượng bộ ảnh:</strong> Tải song song hàng trăm ảnh/dự án, kéo-thả sắp xếp thứ tự ảnh mượt mà, giữ nguyên 100% tỷ lệ gốc.</li>
+                <li><strong>&#10003; Kiểm soát thương hiệu &amp; dữ liệu gốc:</strong> Thay đổi Logo, ảnh Showreel, chỉ số uy tín, xuất/nhập hoặc ghi đè 100% cơ sở dữ liệu.</li>
+              </ul>
+
+              <div class="admin-owner-flags">
+                <label class="admin-flag-check">
+                  <input type="checkbox" id="sec-remember-toggle" checked />
+                  <span><strong>Duy trì phiên Chủ sở hữu vĩnh viễn trên thiết bị này</strong> (không cần đăng nhập lại sau khi tải lại trang)</span>
+                </label>
+                <label class="admin-flag-check">
+                  <input type="checkbox" id="sec-quickedit-toggle" checked />
+                  <span><strong>Bật công cụ Sửa nhanh trực tiếp trên trang chủ &amp; trang chi tiết Album</strong></span>
+                </label>
+              </div>
+            </div>
+
+            <form id="security-pass-form" class="admin-form">
+              <h4 style="margin:0;">Đổi mật khẩu Chủ Sở Hữu Toàn Quyền</h4>
+              <p class="admin-storage-note" style="margin:0;">Mật khẩu mới sẽ được mã hoá lưu trực tiếp vào cấu hình gốc của máy chủ và tự động cập nhật cho phiên làm việc hiện tại.</p>
+              <div class="ev-field">
+                <label for="sec-new-pass">Mật khẩu Chủ sở hữu mới (tối thiểu 4 ký tự) *</label>
+                <input id="sec-new-pass" type="password" minlength="4" required placeholder="Nhập mật khẩu mới..." />
+              </div>
+              <div class="ev-field">
+                <label for="sec-confirm-pass">Nhập lại mật khẩu mới *</label>
+                <input id="sec-confirm-pass" type="password" minlength="4" required placeholder="Xác nhận mật khẩu mới..." />
+              </div>
+              <div class="ev-form-footer">
+                <button type="submit" class="ev-btn-accent">Cập nhật mật khẩu Tối cao</button>
+                <span id="security-pass-msg" class="ev-feedback"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NGĂN THÔNG BÁO PHẢN HỒI TỨC THÌ (SMART TOAST STACK) -->
+  <div id="ev-toast-stack" class="ev-toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
