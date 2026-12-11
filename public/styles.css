@@ -3,49 +3,49 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/be_vietnam_pro_400.woff2") format("woff2");
+  src: url("./fonts/be_vietnam_pro_400.woff2") format("woff2");
 }
 @font-face {
   font-family: "Be Vietnam Pro";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("/fonts/be_vietnam_pro_500.woff2") format("woff2");
+  src: url("./fonts/be_vietnam_pro_500.woff2") format("woff2");
 }
 @font-face {
   font-family: "Be Vietnam Pro";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("/fonts/be_vietnam_pro_600.woff2") format("woff2");
+  src: url("./fonts/be_vietnam_pro_600.woff2") format("woff2");
 }
 @font-face {
   font-family: "Be Vietnam Pro";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/fonts/be_vietnam_pro_700.woff2") format("woff2");
+  src: url("./fonts/be_vietnam_pro_700.woff2") format("woff2");
 }
 @font-face {
   font-family: "Space Grotesk";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("/fonts/space_grotesk_500.woff2") format("woff2");
+  src: url("./fonts/space_grotesk_500.woff2") format("woff2");
 }
 @font-face {
   font-family: "Space Grotesk";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("/fonts/space_grotesk_600.woff2") format("woff2");
+  src: url("./fonts/space_grotesk_600.woff2") format("woff2");
 }
 @font-face {
   font-family: "Space Grotesk";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/fonts/space_grotesk_700.woff2") format("woff2");
+  src: url("./fonts/space_grotesk_700.woff2") format("woff2");
 }
 
 :root {

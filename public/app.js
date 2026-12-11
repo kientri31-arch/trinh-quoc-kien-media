@@ -102,10 +102,49 @@ function debounce(fn, waitMs = 100) {
   };
 }
 
+const REMOTE_API_ORIGIN = 'https://trinh-quoc-kien-media-3cj2.onrender.com';
+const IS_STATIC_CDN = /\.github\.io$/i.test(window.location.hostname);
+const API_ORIGIN = IS_STATIC_CDN ? REMOTE_API_ORIGIN : '';
+
+function apiUrl(rawPath) {
+  const s = String(rawPath || '').trim();
+  if (!s || /^https?:\/\//i.test(s)) return s;
+  return `${API_ORIGIN}${s.startsWith('/') ? s : '/' + s}`;
+}
+
 function ownerUrl(rawPath) {
-  if (!state.adminPasscode) return rawPath;
-  const sep = rawPath.includes('?') ? '&' : '?';
-  return `${rawPath}${sep}owner_key=${encodeURIComponent(state.adminPasscode)}`;
+  const base = apiUrl(rawPath);
+  if (!state.adminPasscode) return base;
+  const sep = base.includes('?') ? '&' : '?';
+  return `${base}${sep}owner_key=${encodeURIComponent(state.adminPasscode)}`;
+}
+
+function resolveMediaUrl(rawUrl) {
+  const s = String(rawUrl || '').trim();
+  if (!s || !IS_STATIC_CDN) return s;
+  if (/^(https?:|data:|blob:|\.)/i.test(s)) return s;
+  if (s.startsWith('/assets/') || s.startsWith('/uploads/') || s.startsWith('/fonts/')) {
+    return `.${s}`;
+  }
+  return s;
+}
+
+if (IS_STATIC_CDN) {
+  window.addEventListener('error', (e) => {
+    const el = e.target;
+    if (!el || (el.tagName !== 'IMG' && el.tagName !== 'VIDEO' && el.tagName !== 'SOURCE')) return;
+    const raw = (el.getAttribute('src') || '').trim();
+    if (!raw || /^(https?:|data:|blob:)/i.test(raw)) return;
+    if ((raw.startsWith('/uploads/') || raw.startsWith('/assets/')) && el.dataset.relFixed !== '1') {
+      el.dataset.relFixed = '1';
+      el.src = `.${raw}`;
+      return;
+    }
+    if ((raw.startsWith('./uploads/') || raw.startsWith('/uploads/')) && el.dataset.remoteFb !== '1') {
+      el.dataset.remoteFb = '1';
+      el.src = `${REMOTE_API_ORIGIN}/${raw.replace(/^\.?\//, '')}`;
+    }
+  }, true);
 }
 
 async function preserveScrollDuring(asyncFn) {
@@ -276,19 +315,21 @@ function getProjectPhotos(p) {
 }
 
 function renderNativeVideoTag(url, posterUrl = '', autoplay = true, muted = false) {
-  const posterAttr = posterUrl ? `poster="${escapeAttr(posterUrl)}"` : '';
+  const cleanUrl = resolveMediaUrl(url);
+  const cleanPoster = resolveMediaUrl(posterUrl);
+  const posterAttr = cleanPoster ? `poster="${escapeAttr(cleanPoster)}"` : '';
   const autoAttr = autoplay ? 'autoplay' : '';
   const mutedAttr = muted ? 'muted' : '';
-  if (/demo_[a-z_]+_film\.mp4$/i.test(String(url || ''))) {
-    const webmUrl = String(url).replace(/\.mp4$/i, '.webm');
+  if (/demo_[a-z_]+_film\.mp4$/i.test(String(cleanUrl || ''))) {
+    const webmUrl = String(cleanUrl).replace(/\.mp4$/i, '.webm');
     return `
       <video ${posterAttr} ${autoAttr} ${mutedAttr} controls playsinline preload="metadata">
         <source src="${escapeAttr(webmUrl)}" type="video/webm" />
-        <source src="${escapeAttr(url)}" type="video/mp4" />
+        <source src="${escapeAttr(cleanUrl)}" type="video/mp4" />
       </video>
     `;
   }
-  return `<video src="${escapeAttr(url)}" ${posterAttr} ${autoAttr} ${mutedAttr} controls playsinline preload="metadata"></video>`;
+  return `<video src="${escapeAttr(cleanUrl)}" ${posterAttr} ${autoAttr} ${mutedAttr} controls playsinline preload="metadata"></video>`;
 }
 
 function buildCinemaVideoHtml(url, title, posterUrl = '') {
@@ -507,45 +548,95 @@ async function handleOwnerCardAction(btn, projectId) {
   }
 }
 
+let lastPortfolioSig = '';
+
+function applyPortfolioPayload(data, { fromSeed = false, silentBackground = false } = {}) {
+  const incomingSig = JSON.stringify({
+    s: data.studio || {},
+    p: data.projects || [],
+    o: fromSeed ? Boolean(state.isOwner) : Boolean(data.isOwner),
+    c: typeof data.inquiriesCount === 'number' ? data.inquiriesCount : (state.inquiriesCount || 0)
+  });
+
+  if (silentBackground && incomingSig === lastPortfolioSig) {
+    return;
+  }
+  lastPortfolioSig = incomingSig;
+
+  const updateDom = () => {
+    state.studio = data.studio;
+    state.projects = data.projects || [];
+    if (!fromSeed) {
+      if (state.adminPasscode && data.isOwner === false) {
+        clearOwnerSession();
+      } else {
+        state.isOwner = Boolean(data.isOwner);
+      }
+      if (typeof data.inquiriesCount === 'number') {
+        state.inquiriesCount = data.inquiriesCount;
+      }
+    }
+    syncOwnerChrome();
+    renderStudio();
+    renderTestimonialsMarquee();
+    renderFeaturedVideos();
+    renderFeaturedAlbums();
+
+    if (state.activeAlbum && !state.isDraftPreview && state.activeAlbum.id) {
+      const refreshed = state.projects.find((p) => p.id === state.activeAlbum.id);
+      if (refreshed) {
+        state.activeAlbum = refreshed;
+        state.activeAlbumPhotos = getProjectPhotos(refreshed);
+        syncAlbumDetailOwnerBar();
+        renderFullAlbumMasonry();
+      }
+    }
+
+    const urlAlbumId = new URLSearchParams(window.location.search).get('album');
+    if (urlAlbumId && !state.activeAlbum) {
+      const matched = state.projects.find((p) => p.id === urlAlbumId);
+      if (matched) presentAlbumDetailProject(matched, false, true);
+    }
+  };
+
+  if (silentBackground) {
+    preserveScrollDuring(async () => updateDom());
+  } else {
+    updateDom();
+  }
+}
+
 async function fetchPortfolio() {
   const headers = state.adminPasscode ? { 'x-admin-passcode': state.adminPasscode } : {};
-  const url = state.adminPasscode
-    ? `/api/portfolio?owner_key=${encodeURIComponent(state.adminPasscode)}`
-    : '/api/portfolio';
+  const url = apiUrl(
+    state.adminPasscode
+      ? `/api/portfolio?owner_key=${encodeURIComponent(state.adminPasscode)}`
+      : '/api/portfolio'
+  );
+
+  if (IS_STATIC_CDN && !state.projects.length) {
+    try {
+      const seedRes = await fetch('./portfolio-seed.json');
+      if (seedRes.ok) {
+        const seedData = await seedRes.json();
+        applyPortfolioPayload(seedData, { fromSeed: true });
+        fetch(url, { headers })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((liveData) => {
+            if (liveData && liveData.studio) {
+              applyPortfolioPayload(liveData, { silentBackground: true });
+            }
+          })
+          .catch(() => {});
+        return;
+      }
+    } catch {}
+  }
+
   const res = await fetch(url, { headers });
   if (!res.ok) throw new Error('Không tải được dữ liệu sản phẩm.');
   const data = await res.json();
-  state.studio = data.studio;
-  state.projects = data.projects || [];
-  if (state.adminPasscode && data.isOwner === false) {
-    clearOwnerSession();
-  } else {
-    state.isOwner = Boolean(data.isOwner);
-  }
-  if (typeof data.inquiriesCount === 'number') {
-    state.inquiriesCount = data.inquiriesCount;
-  }
-  syncOwnerChrome();
-  renderStudio();
-  renderTestimonialsMarquee();
-  renderFeaturedVideos();
-  renderFeaturedAlbums();
-
-  if (state.activeAlbum && !state.isDraftPreview && state.activeAlbum.id) {
-    const refreshed = state.projects.find((p) => p.id === state.activeAlbum.id);
-    if (refreshed) {
-      state.activeAlbum = refreshed;
-      state.activeAlbumPhotos = getProjectPhotos(refreshed);
-      syncAlbumDetailOwnerBar();
-      renderFullAlbumMasonry();
-    }
-  }
-
-  const urlAlbumId = new URLSearchParams(window.location.search).get('album');
-  if (urlAlbumId && !state.activeAlbum) {
-    const matched = state.projects.find((p) => p.id === urlAlbumId);
-    if (matched) presentAlbumDetailProject(matched, false, true);
-  }
+  applyPortfolioPayload(data);
 }
 
 function renderStudio() {
@@ -558,15 +649,15 @@ function renderStudio() {
   document.getElementById('studio-tagline').textContent = s.tagline;
   document.getElementById('studio-description').textContent = s.description;
 
-  const activeLogo = s.logoUrl || '/assets/brand-logo.jpg';
+  const activeLogo = resolveMediaUrl(s.logoUrl || '/assets/brand-logo.jpg');
   document.querySelectorAll('.ev-brand-icon img').forEach((img) => {
     img.src = activeLogo;
   });
   const fav = document.querySelector('link[rel="icon"]');
-  if (fav && s.logoUrl) fav.href = s.logoUrl;
+  if (fav && s.logoUrl) fav.href = resolveMediaUrl(s.logoUrl);
 
   const heroImg = document.querySelector('#hero-showreel-card img');
-  if (heroImg) heroImg.src = s.heroCoverUrl || '/assets/hero-artisan.jpg';
+  if (heroImg) heroImg.src = resolveMediaUrl(s.heroCoverUrl || '/assets/hero-artisan.jpg');
 
   const videoAndPhotoProjects = state.projects.length;
   document.getElementById('stat-exp').textContent = s.expYears || '8+';
@@ -699,7 +790,7 @@ function renderFeaturedVideos() {
   empty.classList.add('hidden');
   grid.innerHTML = displayList.map((p) => {
     const videos = getProjectVideos(p);
-    const cover = p.thumbnail || videos[0]?.poster || '/assets/resort-film.jpg';
+    const cover = resolveMediaUrl(p.thumbnail || videos[0]?.poster || '/assets/resort-film.jpg');
     const meta = formatEditorialCardMeta(p);
     const badgeRight = p.crew || p.duration || '';
     return `
@@ -792,7 +883,7 @@ function renderFeaturedAlbums() {
   empty.classList.add('hidden');
   grid.innerHTML = displayList.map((p) => {
     const photos = getProjectPhotos(p);
-    const cover = p.thumbnail || photos[0] || '/assets/skincare-photo.jpg';
+    const cover = resolveMediaUrl(p.thumbnail || photos[0] || '/assets/skincare-photo.jpg');
     const meta = formatEditorialCardMeta(p);
     return `
       <article class="ev-album-card ${p.hidden ? 'is-hidden-project' : ''}" data-album-id="${escapeAttr(p.id)}" tabindex="0" role="button" aria-label="Mở album ${escapeAttr(p.title)}">
@@ -1096,8 +1187,12 @@ function attachMasonryImgLifecycle(img, idx) {
       if (!img.isConnected) return;
       img.addEventListener('load', markDone, { once: true });
       img.addEventListener('error', markDone, { once: true });
-      const sep = origSrc.includes('?') ? '&' : '?';
-      img.src = `${origSrc}${sep}r=1`;
+      if (IS_STATIC_CDN && (origSrc.startsWith('./uploads/') || origSrc.startsWith('/uploads/'))) {
+        img.src = `${REMOTE_API_ORIGIN}/${origSrc.replace(/^\.?\//, '')}`;
+      } else {
+        const sep = origSrc.includes('?') ? '&' : '?';
+        img.src = `${origSrc}${sep}r=1`;
+      }
     }, 350 + (idx % 12) * 85);
   }, { once: true });
 }
@@ -1159,6 +1254,7 @@ function renderFullAlbumMasonry() {
     if (endIdx > startIdx) {
       for (let idx = startIdx; idx < endIdx; idx++) {
         const imgUrl = photos[idx];
+        const displayImgUrl = resolveMediaUrl(imgUrl);
         const eager = idx < colCount * 3;
         const isCover = Boolean(project.thumbnail && imgUrl === project.thumbnail);
         const ownerTools = canLiveCurate
@@ -1174,7 +1270,7 @@ function renderFullAlbumMasonry() {
         const itemHtml = `
           <div class="ev-masonry-item ${isCover && canLiveCurate ? 'is-album-cover' : ''}" data-photo-idx="${idx}" tabindex="0" role="button" aria-label="Phóng to ảnh ${idx + 1} / ${photos.length}">
             ${ownerTools}
-            <img src="${escapeAttr(imgUrl)}" alt="${escapeAttr(project.title)} — Ảnh ${idx + 1}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" />
+            <img src="${escapeAttr(displayImgUrl)}" alt="${escapeAttr(project.title)} — Ảnh ${idx + 1}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" />
             <span class="ev-masonry-idx">#${idx + 1}</span>
           </div>
         `;
@@ -1474,7 +1570,7 @@ function renderPhotoLightboxStage() {
   const total = photos.length;
   if (!total) return;
   const idx = state.plbIndex;
-  const currentUrl = photos[idx];
+  const currentUrl = resolveMediaUrl(photos[idx]);
 
   document.getElementById('plb-counter').textContent = `${idx + 1} / ${total}`;
   const cap = document.getElementById('plb-caption');
@@ -1501,7 +1597,7 @@ function renderPhotoLightboxStage() {
     if (total <= 1) return;
     const nIdx = (idx + offset + total) % total;
     const pre = new Image();
-    pre.src = photos[nIdx];
+    pre.src = resolveMediaUrl(photos[nIdx]);
   });
 
   // Dải Filmstrip ảo hoá (tối đa 25 ảnh quanh khung hiện tại -> mượt 120fps dù album 500+ ảnh)
@@ -1520,7 +1616,7 @@ function renderPhotoLightboxStage() {
       for (let i = start; i <= end; i++) {
         thumbs.push(`
           <button type="button" class="ev-film-thumb ${i === idx ? 'is-current' : ''}" data-film-idx="${i}" title="Ảnh #${i + 1}">
-            <img src="${escapeAttr(photos[i])}" alt="" loading="lazy" decoding="async" />
+            <img src="${escapeAttr(resolveMediaUrl(photos[i]))}" alt="" loading="lazy" decoding="async" />
           </button>
         `);
       }
@@ -1583,7 +1679,7 @@ async function handleQuoteSubmit(e) {
       budget: form.budget.value,
       message: form.message.value
     };
-    const res = await fetch('/api/inquiries', {
+    const res = await fetch(apiUrl('/api/inquiries'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -2309,7 +2405,7 @@ function renderFormGalleryManager() {
       <div class="admin-gallery-tile ${isCover ? 'is-cover' : ''}" draggable="true" data-tile-idx="${idx}">
         <span class="tile-num">#${idx + 1}</span>
         <button type="button" class="tile-del-btn" data-del-idx="${idx}">&times;</button>
-        <img src="${escapeAttr(url)}" alt="Ảnh ${idx + 1}" loading="${idx < 18 ? 'eager' : 'lazy'}" decoding="async" draggable="false" />
+        <img src="${escapeAttr(resolveMediaUrl(url))}" alt="Ảnh ${idx + 1}" loading="${idx < 18 ? 'eager' : 'lazy'}" decoding="async" draggable="false" />
         <div class="tile-footer">
           <button type="button" class="tile-cover-btn" data-cover-idx="${idx}">${isCover ? 'Ảnh bìa' : 'Đặt làm bìa'}</button>
           <div class="tile-move-group">
@@ -2529,7 +2625,7 @@ function renderAdminProjects() {
 
     return `
       <div class="admin-item ${p.pinned ? 'is-pinned' : ''} ${p.hidden ? 'is-hidden' : ''}">
-        <img src="${escapeAttr(p.thumbnail)}" alt="" loading="lazy" />
+        <img src="${escapeAttr(resolveMediaUrl(p.thumbnail || '/assets/skincare-photo.jpg'))}" alt="" loading="lazy" />
         <div style="min-width:0;">
           <div class="admin-item-title">${p.pinned ? '&#9733; ' : ''}${escapeHtml(p.title)}</div>
           <div class="admin-item-sub">${p.mediaType === 'video' ? 'Video' : 'Album ảnh'} · ${countMeta} · ${escapeHtml(p.year)}${flags ? ` · <strong>${escapeHtml(flags)}</strong>` : ''}</div>
@@ -2770,8 +2866,8 @@ function fillStudioForm() {
   setVal('s-heroCoverUrl', s.heroCoverUrl || '/assets/hero-artisan.jpg');
   const lp = document.getElementById('s-logo-preview');
   const hp = document.getElementById('s-hero-preview');
-  if (lp) lp.src = s.logoUrl || '/assets/brand-logo.jpg';
-  if (hp) hp.src = s.heroCoverUrl || '/assets/hero-artisan.jpg';
+  if (lp) lp.src = resolveMediaUrl(s.logoUrl || '/assets/brand-logo.jpg');
+  if (hp) hp.src = resolveMediaUrl(s.heroCoverUrl || '/assets/hero-artisan.jpg');
 }
 
 function bindEvents() {
@@ -3161,13 +3257,13 @@ function bindEvents() {
   const attemptOwnerLogin = async (pass) => {
     const errEl = document.getElementById('admin-login-error');
     if (errEl) errEl.textContent = '';
-    let res = await fetch('/api/admin/login', {
+    let res = await fetch(apiUrl('/api/admin/login'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ passcode: pass })
     }).catch(() => null);
     if (!res || res.status === 403 || res.status === 405) {
-      res = await fetch(`/api/admin/login?owner_key=${encodeURIComponent(pass)}`, {
+      res = await fetch(apiUrl(`/api/admin/login?owner_key=${encodeURIComponent(pass)}`), {
         headers: { 'x-admin-passcode': pass }
       }).catch(() => null);
     }
@@ -3763,7 +3859,7 @@ function bindEvents() {
   });
   document.getElementById('s-reset-logo-btn')?.addEventListener('click', () => {
     document.getElementById('s-logoUrl').value = '/assets/brand-logo.jpg';
-    document.getElementById('s-logo-preview').src = '/assets/brand-logo.jpg';
+    document.getElementById('s-logo-preview').src = resolveMediaUrl('/assets/brand-logo.jpg');
   });
 
   document.getElementById('s-hero-file')?.addEventListener('change', async (e) => {
@@ -3775,7 +3871,7 @@ function bindEvents() {
       const dataUrl = await compressImageFile(file, 2560, 0.94, { keepOriginalUnderBytes: 6 * 1024 * 1024 });
       const uploaded = await uploadImageDataUrl(dataUrl);
       document.getElementById('s-heroCoverUrl').value = uploaded;
-      document.getElementById('s-hero-preview').src = uploaded;
+      document.getElementById('s-hero-preview').src = resolveMediaUrl(uploaded);
       if (msg) msg.textContent = 'Đã tải ảnh bìa Showreel — bấm "Lưu toàn bộ Thương hiệu & Giao diện" để áp dụng!';
       showToast('Đã tải ảnh bìa Showreel mới — hãy bấm Lưu Thương hiệu để áp dụng.');
     } catch (err) {
@@ -3786,7 +3882,7 @@ function bindEvents() {
   });
   document.getElementById('s-reset-hero-btn')?.addEventListener('click', () => {
     document.getElementById('s-heroCoverUrl').value = '/assets/hero-artisan.jpg';
-    document.getElementById('s-hero-preview').src = '/assets/hero-artisan.jpg';
+    document.getElementById('s-hero-preview').src = resolveMediaUrl('/assets/hero-artisan.jpg');
   });
 
   document.getElementById('studio-form').addEventListener('submit', async (e) => {
@@ -4010,7 +4106,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   setInterval(() => {
     if (document.visibilityState === 'visible') {
-      fetch('/healthz', { cache: 'no-store' }).catch(() => {});
+      fetch(apiUrl('/healthz'), { cache: 'no-store' }).catch(() => {});
     }
   }, 10 * 60 * 1000);
 });

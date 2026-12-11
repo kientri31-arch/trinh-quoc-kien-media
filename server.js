@@ -226,6 +226,15 @@ const server = http.createServer(async (req, res) => {
   });
 
   try {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, x-admin-passcode, x-file-ext');
+    res.setHeader('Access-Control-Max-Age', '86400');
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204);
+      return res.end();
+    }
+
     const urlObj = new URL(req.url || '/', 'http://localhost');
     pathname = urlObj.pathname;
 
